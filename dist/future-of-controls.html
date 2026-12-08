@@ -410,7 +410,7 @@ function layout(app,body){
 }
 function menuHTML(){
   if(S.menu==='theme') return `<div class="menu" data-stop><div class="ml">Theme</div>${THEMES.map(([k,l,c])=>`<button class="mi ${curTheme()===k?'on':''}" data-act="theme" data-a="${k}"><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${l}</button>`).join('')}</div>`;
-  if(S.menu==='user') return `<div class="menu" data-stop><div class="ml">${S.app==='ad'?'Deloitte Platform Admin':esc(S.user?.name||'')} · ${S.app==='ad'?'Platform Manager':esc(S.user?.role||'')}</div><button class="mi" data-go="home">${ic('home')} All modules</button><button class="mi" data-act="profile">${ic('user')} Profile</button><hr><button class="mi" data-act="logout" style="color:var(--red)">${ic('ext')} Sign out</button></div>`;
+  if(S.menu==='user') return `<div class="menu" data-stop><div class="ml">${S.app==='ad'?'Deloitte Platform Admin':esc(S.user?.name||'')} · ${S.app==='ad'?'Platform Manager':esc(S.user?.role||'')}</div><button class="mi" data-go="home">${ic('home')} All modules</button><button class="mi" data-go="map">${ic('layers')} Screen map</button><button class="mi" data-act="profile">${ic('user')} Profile</button><hr><button class="mi" data-act="logout" style="color:var(--red)">${ic('ext')} Sign out</button></div>`;
   return '';
 }
 function pageTop(title,sub='',extra='',crumb=''){
@@ -442,7 +442,7 @@ ${field('Email or User ID','emma.vance@client.com',{ph:'name@company.com'})}
 <div style="text-align:center;font-size:11px" class="mut">© Future of Controls · Secure enterprise access · Demo build</div></form></div></div>`;
 
 SCREENS.home=()=>{
-  const t=[['list','Control Rationalization','Analyze RCMs, create controls from SOPs and walkthroughs.','de-analyze'],['compass','Design Effectiveness','Module 2 · assess control design, gaps and remediation.','de-dash'],['gear','Operating Effectiveness','Module 1 · agentic and manual control testing, review, approval.','oe-dash'],['chart','Reporting','Generate immutable OE reports from approved jobs.','oe-report'],['users','Admin Management','Deloitte platform administration: clients, modules, limits.','ad-dash']];
+  const t=[['list','Control Rationalization','Analyze RCMs, create controls from SOPs and walkthroughs.','de-analyze'],['compass','Design Effectiveness','Module 2 · assess control design, gaps and remediation.','de-dash'],['gear','Operating Effectiveness','Module 1 · agentic and manual control testing, review, approval.','oe-dash'],['chart','Reporting','Generate immutable OE reports from approved jobs.','oe-report'],['users','Admin Management','Deloitte platform administration: clients, modules, limits.','ad-dash'],['layers','Screen Map','Every wireframe screen in one list — open any of them directly.','map']];
   return `<div class="page ${S.enter?'enter':''}"><div class="launch-top between">${'<div>'+logo()+'<div style="color:#fff;font-weight:700;font-size:15px;margin-top:6px">FUTURE OF CONTROLS</div></div>'}<div class="row" style="color:#fff"><span>${esc(S.user?.name||'')}</span><button class="btn sm" data-act="menu" data-a="theme">Theme</button>${S.menu==='theme'?'<div style="position:relative">'+menuHTML()+'</div>':''}<button class="btn sm" data-act="logout">Sign out</button></div></div>
   <div style="padding:30px 64px 0"><h1 style="margin:0;font-size:24px">Choose a workspace</h1><p class="sub" style="margin:6px 0 0">Signed in as ${esc(S.user?.email||'')}. Every module runs on illustrative demo data.</p></div>
   <div class="tiles">${t.map(([i,n,d,r])=>`<button class="tile" data-go="${r}"><span class="ti">${ic(i,22)}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div></div>`;
@@ -971,7 +971,7 @@ if(!S.newClients) S.newClients=[];
 SCREENS['ad-clients']=()=>{const q=S.q.toLowerCase();const list=[...S.newClients,...CLIENTS].filter(c=>!q||c.join(' ').toLowerCase().includes(q));
  return pageTop('Client Portfolio Registry','Configure compliance scope, platform modules, storage bounds, and SSO attributes.')+
  `<div class="fbox" style="grid-template-columns:2fr repeat(3,minmax(0,1fr)) auto"><input class="inp" placeholder="Search client or industry" data-input="q" value="${esc(S.q)}">${sel('Status',['All','Active','Onboarding','Suspended'])}${sel('Industry',['All Sectors'])}${sel('Onboarding',['All'])}<button class="btn p" data-act="newClient">+ Create Client</button></div>
- <div class="mt">${table(['Client Name','Industry','SSO Type','Engagements','Status','Actions'],list.map(c=>tr([`<b>${c[0]}</b>`,c[1],c[2],c[3],bdg(c[4]),`<button class="lnk" data-go="ad-clients-profile">View</button> · <button class="lnk" data-go="ad-clients-config">Configure</button>`])))}</div>`};
+ <div class="mt">${table(['Client Name','Industry','SSO Type','Engagements','Status','Actions'],list.map(c=>tr([`<b>${c[0]}</b>`,c[1],c[2],c[3],bdg(c[4]),(c[4]==='Onboarding'?`<button class="lnk" data-go="ad-clients-ready">Resume onboarding</button> · `:'')+`<button class="lnk" data-go="ad-clients-profile">View</button> · <button class="lnk" data-go="ad-clients-config">Configure</button>`])))}</div>`};
 const WIZ=['Client Details','Industry & Testing Programs','Module Entitlements','Limits & Quotas','RCM Templates','Client Configuration','Integrations','Initial Client Admin','Review & Activate'];
 const WSUB=['Establish foundational client profiles and configure baseline enterprise master structures','Map industry baseline and mandatory compliance frameworks.','Allocate and enable core Future of Controls platform capabilities.','Configure system resource metrics, storage limitations, and AI token bounds.','Map pre-packaged Deloitte approved risk matrices and custom compliance frameworks.','Map control systems parameters and define client vs administrative configuration scopes.','Establish client interface channels, collaboration tools, and security handshakes.','Register the foundational client administrator account to delegate local access management','Review compiled system boundaries, mapped risk modules, and administrative metadata.'];
 const MODS=[['Module 1: Basic Control Library','Core / Enabled','Standard controls baseline offering manual checklists, predefined financial frameworks, and compliance reporting logs.','Manual Testing, Reporting','Unlimited Scope','169 Clients'],['Module 2: Advanced Evidence Vault','Core / Enabled','Secure cloud folder with enterprise API integrations, encryption standards, and digital audit locker.','API Controls, Evidence Store','500 GB Storage cap','142 Clients'],['Module 3: Control Testing Automation','Selected for Config','Enables smart agentic models to process system logs, screenshot evidences, and transaction schemas for continuous testing.','Agentic Testing, Dashboard','Active Agent License','96 Clients'],['Module 4: Predictive AI Risk Engine','Locked','Advanced anomaly forecasting based on enterprise behavior data streams. Coming soon.','Forecasting','—','—']];
@@ -992,7 +992,7 @@ function wizBody(s){
   ${S.wiz.intFixed?'<div class="alert ok mt">Client is ready for activation.</div>':'<div class="alert wn mt">Activation locked until "Integration configured" milestone is green in step checklist.</div>'}`;
 }
 SCREENS['ad-clients-new']=()=>{const s=S.wiz.step;return pageTop('Client Onboarding Wizard',WSUB[s-1],`<button class="btn" data-go="ad-clients">Exit wizard</button>`)+stepper(WIZ,s-1,'wizStep')+`<div class="card mt">${wizBody(s)}</div>
- <div class="foot">${s>1?`<button class="btn" data-act="wizGo" data-a="${s-1}">Back</button>`:`<button class="btn" data-go="ad-clients">Cancel</button>`}<button class="btn" data-act="toast" data-a="Onboarding draft saved">Save Draft</button>${s<9?`<button class="btn p" data-act="wizGo" data-a="${s+1}">Continue to Step ${s+1}</button>`:`<button class="btn p" ${S.wiz.intFixed?'':'disabled'} data-act="activateAsk">Activate Client</button>`}</div>`};
+ <div class="foot">${s>1?`<button class="btn" data-act="wizGo" data-a="${s-1}">Back</button>`:`<button class="btn" data-go="ad-clients">Cancel</button>`}<button class="btn" data-act="toast" data-a="Onboarding draft saved">Save Draft</button>${s<9?`<button class="btn p" data-act="wizGo" data-a="${s+1}">Continue to Step ${s+1}</button>`:`<button class="btn o" data-go="ad-clients-ready">Readiness checklist</button><button class="btn p" ${S.wiz.intFixed?'':'disabled'} data-act="activateAsk">Activate Client</button>`}</div>`};
 SCREENS['ad-clients-profile']=()=>pageTop('Client Retail India',`Client Code: CLC001 • Operational Location: Mumbai, India`,`${bdg('Active','ok')}<button class="btn" data-go="ad-clients-config">Edit Profile</button>`)+utabs(['Overview','Users','Limits & Quotas','Integrations','Audit Log'],0,'profTab')+
  `<div class="grid g2"><div class="card" style="margin:0"><h3>Client Information</h3><div class="kv"><div><span>Parent Organization</span><b>Client PVT Group</b></div><div><span>Industry Focus</span><b>Banking & Financial Services</b></div><div><span>Country Region</span><b>India</b></div><div><span>Data Residency Scope</span><b>Mumbai local cloud</b></div><div><span>Onboarding Status</span><b>100% Provisioned</b></div></div></div>
  <div class="card" style="margin:0"><h3>Primary Contacts</h3><div class="fileline"><span class="av ficon" style="border-radius:50%">RM</span><div><b>Rohan Mehta</b><div class="sub">Lead Client Admin • rohan.mehta@Client.com</div></div></div><div class="fileline"><span class="ficon" style="border-radius:50%">AS</span><div><b>Anjali Sharma</b><div class="sub">Deloitte Engagement Lead • a.k@deloitte.com</div></div></div></div>
@@ -1050,6 +1050,142 @@ const ADN=[['Limit Alert','Storage usage has crossed 80%.','ad-limits'],['Integr
 SCREENS['ad-notif']=()=>pageTop('Enterprise Notifications Center','Categorized alerts, limit triggers, sync anomalies and onboarding status.',`<button class="btn" data-act="readAll">Mark All as Read</button>`)+
  `<div class="sub" style="margin-bottom:10px">Active Inbox (${S.notif?5:0} Unread)</div>`+ADN.map(n=>`<div class="card" style="${S.notif?'border-left:4px solid var(--g)':''}"><div class="between"><div><div class="row"><b>${n[0]}</b>${S.notif?bdg('UNREAD','in'):''}</div><div class="sub mt8">${n[1]}</div></div><button class="btn o sm" data-go="${n[2]}">Open</button></div></div>`).join('');
 
+const READY=[['Client master created','Mandatory'],['Industry selected','Mandatory'],['Modules assigned','Mandatory'],['Testing programs configured','Optional'],['RCM templates mapped','Mandatory'],['Limits configured','Mandatory'],['Initial Client Admin created','Mandatory'],['Client configuration completed','Mandatory'],['Integration configured','Mandatory']];
+SCREENS['ad-clients-ready']=()=>{const done=S.wiz.intFixed;const n=done?9:8;
+ return pageTop('Client Onboarding Readiness','Check compliance state, mandatory milestone locks, and initiate instance setup.',`<button class="btn" data-act="wizGo2" data-a="9">Open wizard</button>`)+
+ `<div class="card"><div class="between"><div><b style="font-size:15px">Client - Retail India · Onboarding Status</b><div class="sub">Complete remaining mandatory configurations to enable platform deployment.</div></div><div style="min-width:220px"><div class="between"><span class="sub">Progress</span><b>${n} / 9 Complete</b></div><div class="mt8">${bar(n/9*100)}</div></div></div></div>
+ <div class="mt">${table(['Onboarding Step / Requirement','Mandatory','Status','Action'],READY.map(([a,m],i)=>{const st=i===3?'Not Applicable':(i===8&&!done)?'Pending':'Complete';return tr([`<b>${a}</b>`,bdg(m,m==='Mandatory'?'in':'nt'),bdg(st),st==='Pending'?`<button class="btn r sm" data-act="fixInt">Resolve</button>`:i===3?`<button class="lnk" data-act="wizGo2" data-a="2">Assign</button>`:`<button class="lnk" data-act="wizGo2" data-a="${[1,2,3,2,5,4,8,6,7][i]}">View</button>`])}))}</div>
+ ${done?'<div class="alert ok mt">Client is ready for activation.</div>':'<div class="alert wn mt">Activation locked until the "Integration configured" milestone is complete.</div>'}
+ <div class="foot"><button class="btn" data-go="ad-clients">Cancel</button><button class="btn" data-act="toast" data-a="Onboarding progress saved">Save Progress</button><button class="btn p" ${done?'':'disabled'} data-act="activateAsk">Activate Client</button></div>`};
+
+</script>
+<script>
+/* js/map.js */
+/* ================= SCREEN MAP =================
+   Every frame of the Figma wireframe, mapped to the demo screen (and state) that shows it.
+   Opened from the module launcher tile, the account menu, or #map. */
+const W=(o)=>()=>Object.assign(S,o);
+const SCREENMAP=[
+ ['Access',[
+  ['Log In Page','Sign in','login'],
+  ['Log In Page1','Module launcher','home'],
+ ]],
+ ['Module 1 · Operating Effectiveness',[
+  ['OE — Executive Dashboard','Executive dashboard','oe-exec'],
+  ['main-dashboard','Executive Reports & Analytics','oe-dash'],
+  ['Log In Page (setup)','Industry & control program selection','oe-setup'],
+  ['industry-and-testing-program','Download template','oe-setup-download'],
+  ['industry-and-testing-program','Upload updated template','oe-setup-upload',()=>{S.setup.upload=0}],
+  ['industry-and-testing-program','Upload · field configuration','oe-setup-upload',()=>{S.setup.upload=100}],
+  ['industry-and-testing-program','Validation summary','oe-setup-validate',()=>{S.setup.valTab=0}],
+  ['industry-and-testing-program','RCM validation · testable / non-testable','oe-setup-validate',()=>{S.setup.valTab=1}],
+  ['industry-and-testing-program','Non-testable control reasons','oe-setup-validate',()=>{S.setup.valTab=2}],
+  ['ValidationDetails','RCM validation details (modal)','oe-setup-validate',()=>{S.setup.valTab=1;S.pendingModal='val'}],
+  ['industry-and-testing-program','Custom connectors / alternative import','oe-setup-download'],
+  ['connector-select-platform','Connect control data source','oe-setup-connector'],
+  ['connector-api-config','Configure connector','oe-setup-connector-config',()=>{S.conn.tested=true}],
+  ['connector-created','Connector created','oe-setup-connector-created'],
+  ['connector-running','Importing control data','oe-setup-connector-running',()=>{S.conn.run=1}],
+  ['custom-rcm-upload','Upload custom RCM','oe-setup-custom',()=>{S.setup.upload=100}],
+  ['rcm-field-mapping','Map RCM fields','oe-setup-mapping'],
+  ['control-master','Control master repository','oe-controls',()=>{S.mode='All';S.selecting=false}],
+  ['control-master','Control master · Agentic filter','oe-controls',()=>{S.mode='Agentic'}],
+  ['control-master','Control master · Manual filter','oe-controls',()=>{S.mode='Manual'}],
+  ['control-master','Select controls','oe-controls',()=>{S.mode='All';S.selecting=true}],
+  ['control-master','Custom control view (alter columns 1–3)','oe-controls',()=>{S.mode='All';S.altPage=0;S.pendingModal='alt'}],
+  ['control-master-edit','Control details / edit','oe-controls-edit'],
+  ['industry-and-testing-program','Control versions','oe-controls-versions'],
+  ['testing-activity-list','My testing activities','oe-testing'],
+  ['testing-job-creation','Create new testing job','oe-testing-create'],
+  ['testing-control-list','SOX FY 25-26 control list','oe-testing-controls'],
+  ['control-testing-workspace','Agentic · control info','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-001',mode:'agentic',tab:0}}],
+  ['control-testing-workspace','Agentic · population readiness','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-001',mode:'agentic',tab:1}}],
+  ['sample-evidence-analysis','Agentic · sample & evidence','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-001',mode:'agentic',tab:2}}],
+  ['evidence-readiness','Agentic · evidence readiness','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-001',mode:'agentic',tab:3}}],
+  ['ai-review','Agentic · AI review (live agents)','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-001',mode:'agentic',tab:4};S.agent.p=0}],
+  ['conclusion-workpaper','Agentic · conclusion & workpaper','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-001',mode:'agentic',tab:5}}],
+  ['control-testing-workspace','Manual · control info','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-002',mode:'manual',tab:0}}],
+  ['control-testing-workspace','Manual · population readiness','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-002',mode:'manual',tab:1}}],
+  ['sample-evidence-analysis','Manual · sample & evidence','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-002',mode:'manual',tab:2}}],
+  ['evidence-readiness','Manual · test results','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-002',mode:'manual',tab:3}}],
+  ['conclusion-workpaper','Manual · conclusion & workpaper files','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-002',mode:'manual',tab:4}}],
+  ['review','Review console · reviewer','oe-review',()=>{S.rv.role='Reviewer'}],
+  ['review','Review console · business owner','oe-review',()=>{S.rv.role='Business Owner'}],
+  ['review','Review detail & reviewer decision','oe-review-detail',()=>{S.rv.role='Reviewer';S.rv.sel=0;S.rv.tab=0}],
+  ['approval','Executive approval console','oe-review',()=>{S.rv.role='Approver'}],
+  ['approval','Approval detail & approver decision','oe-review-detail',()=>{S.rv.role='Approver';S.rv.sel=0;S.rv.tab=0}],
+  ['OE — Remediation Tracker','Remediation tracker','oe-rem'],
+  ['OE — Observation Response','Observation response','oe-rem-response'],
+  ['OE — Action Plan & Timeline','Action plan & timeline','oe-rem-plan'],
+  ['OE — Report · Select Approved Control Job','Report · select approved job','oe-report',()=>{S.rep.step=0}],
+  ['OE — Report · Review Observations & Generate','Report · review & generate','oe-report',()=>{S.rep.step=1}],
+  ['OE — Report · Generated Preview & Download','Report · preview & download','oe-report',()=>{S.rep.step=2}],
+  ['audit-trail','Audit trail','oe-audit'],
+  ['Notify','Notifications','oe-notif'],
+ ]],
+ ['Module 2 · Design Effectiveness',[
+  ['M2-01 — Dashboard','Dashboard','de-dash'],
+  ['DE — Executive Dashboard','Executive dashboard','de-exec'],
+  ['M2-02 — Analyze & Control Master','Analyze · choose start','de-analyze'],
+  ['M2-19 — Upload RCM','Upload RCM','de-analyze-upload',()=>{S.de.step=0;S.setup.upload=0}],
+  ['M2-20 — RCM Field & Value Mapping','Field & value mapping','de-analyze-upload',()=>{S.de.step=1;S.setup.upload=100}],
+  ['M2-03 — RCM Upload & Validation','Validate RCM (agent pipeline)','de-analyze-upload',()=>{S.de.step=2;S.de.valRun=1}],
+  ['M2-21 — Generated RCM Validation','Generated RCM validation results','de-analyze-upload',()=>{S.de.step=2;S.de.valRun=100}],
+  ['M2-03 — Import controls','Import controls & select','de-analyze-upload',()=>{S.de.step=3}],
+  ['M2-05 — Create RCM','Create RCM from SOP & walkthrough','de-analyze-create',()=>{S.de.gen=false}],
+  ['M2-05 — Create RCM','Create RCM · generated draft controls','de-analyze-create',()=>{S.de.gen=true}],
+  ['control-master','Control master','de-controls'],
+  ['M2-04 — Control Detail / Edit','Control detail / edit','de-controls-edit'],
+  ['M2-22 — RCM Version History','RCM version history','de-controls-versions'],
+  ['M2-06 — Batch Evidence Upload','Batch evidence upload (blocked file)','de-batch',()=>{S.de.fixed=false}],
+  ['M2-06 — Batch Evidence Upload','Batch evidence upload (ready)','de-batch',()=>{S.de.fixed=true}],
+  ['M2-07 — Assessment Configuration','Assessment configuration','de-batch-config'],
+  ['M2-08 — Assessment Run Status','Run status · agentic','de-batch-run',()=>{S.de.runMode='agentic';S.de.run=1}],
+  ['M2-08 — Assessment Run Status','Run status · manual testing','de-batch-run',()=>{S.de.runMode='manual';S.de.run=100}],
+  ['M2-09 — Design Assessment Workpaper','Design assessment workpaper','de-batch-wp'],
+  ['M2-10 — Improvement Opportunities & Gaps','Gaps & improvement opportunities','de-batch-gaps'],
+  ['M2-11 — Review','Review console','de-review'],
+  ['M2-23 — Review Detail','Review detail','de-review-detail',()=>{S.de.rvSel=0;S.de.rvTab=0}],
+  ['M2-12 — Assessment Report & Export','Assessment report & export','de-report'],
+  ['M2-13 — Remediation Tracker','Remediation tracker','de-rem'],
+  ['M2-14 — Observation Response','Observation response','de-rem-response'],
+  ['M2-15 — Action Plan & Timeline','Action plan & timeline','de-rem-plan'],
+  ['M2-16 — Remediation Review & Approval','Remediation review & approval','de-rem-approval'],
+  ['M2-17 — Notifications & Escalations','Notifications & escalations','de-notif'],
+  ['M2-18 — Audit Trail','Audit trail','de-audit'],
+ ]],
+ ['Deloitte Administration',[
+  ['deloitte-dashboard','Internal admin dashboard','ad-dash'],
+  ['client-management','Client portfolio registry','ad-clients'],
+  ...['Client details','Industry & testing programs','Module entitlements','Limits & quotas','RCM templates','Client configuration','Integrations','Initial client admin','Review & activate'].map((l,i)=>['client-management',`Onboarding wizard · step ${i+1} · ${l}`,'ad-clients-new',()=>{S.wiz={step:i+1,intFixed:false}}]),
+  ['client-management','Client onboarding readiness','ad-clients-ready',()=>{S.wiz.intFixed=false}],
+  ['client-management','Activate client (modal)','ad-clients-ready',()=>{S.wiz.intFixed=true;S.pendingModal='activate'}],
+  ['hdfc-client-profile','Client profile','ad-clients-profile'],
+  ['client-configuration','Client customization','ad-clients-config'],
+  ['module-entitlement-management','Module & entitlement catalog','ad-modules'],
+  ['module-entitlement-management','Entitlement config (panel)','ad-modules',()=>{S.pendingDrawer='ent:2'}],
+  ['user-role-management','User & role administration','ad-users'],
+  ['user-role-management','Create user (panel)','ad-users',()=>{S.pendingDrawer='user'}],
+  ['industry-master','Industry master catalogue','ad-industry'],
+  ['testing-program-master','Testing program master','ad-programs'],
+  ['rcm-template-master','RCM template master','ad-rcm'],
+  ['limits-quotas','Limits & quotas','ad-limits'],
+  ['integration-management','Approved enterprise integrations','ad-integrations'],
+  ['integration-management2','Connect control data source','ad-integrations-new'],
+  ['connector-api-config','Configure connector (admin)','ad-integrations-config'],
+  ['audit-activity-log','System audit trail master','ad-audit'],
+  ['notifications','Enterprise notifications center','ad-notif'],
+ ]],
+];
+const MAPFLAT=[];SCREENMAP.forEach(([g,items])=>items.forEach(it=>MAPFLAT.push(it)));
+SCREENS.map=()=>{
+  const q=(S.mapQ||'').toLowerCase();
+  return `<div class="page ${S.enter?'enter':''}"><div class="launch-top between"><div>${logo()}<div style="color:#fff;font-weight:700;font-size:15px;margin-top:6px">FUTURE OF CONTROLS</div></div><div class="row"><button class="btn sm" data-go="home">← All modules</button></div></div>
+  <div style="padding:28px 64px 64px;max-width:1300px"><div class="between"><div><h1 style="margin:0;font-size:24px">Screen map</h1><p class="sub" style="margin:6px 0 0">Every screen of the Figma wireframe, ${MAPFLAT.length} in total. Each opens the live screen in the right state; the left column is the Figma frame name.</p></div><input class="inp" style="width:300px" placeholder="Search screens or Figma frames…" data-input="mapQ" value="${esc(S.mapQ||'')}"></div>
+  ${SCREENMAP.map(([g,items])=>{const its=items.map((it,i)=>[it,MAPFLAT.indexOf(it)]).filter(([it])=>!q||(it[0]+' '+it[1]).toLowerCase().includes(q));if(!its.length)return'';
+   return `<div class="gh">${g} <span class="mut" style="font-size:12px;font-weight:500">· ${its.length} screens</span></div><div class="tbl-wrap"><table class="t"><thead><tr><th>Figma frame</th><th>Screen</th><th>Link</th><th></th></tr></thead><tbody>${its.map(([it,k])=>`<tr class="click" data-act="jump" data-a="${k}"><td class="sub">${esc(it[0])}</td><td><b>${esc(it[1])}</b></td><td class="mut">#${it[2]}</td><td style="text-align:right"><span class="btn o sm">Open →</span></td></tr>`).join('')}</tbody></table></div>`}).join('')}</div></div>`;
+};
+
 </script>
 <script>
 /* js/app.js */
@@ -1070,7 +1206,7 @@ function drawerHTML(){const d=S.drawer;if(!d) return '';if(d==='user') return us
 function render(){
   const r=S.route;let body;
   try{
-  if(r==='login'||r==='home'){body=(SCREENS[r]||SCREENS.login)();}
+  if(r==='login'||r==='home'||r==='map'){body=(SCREENS[r]||SCREENS.login)();}
   else{S.app=r.startsWith('de-')?'de':r.startsWith('ad-')?'ad':'oe';const f=SCREENS[r]||(()=>pageTop('Not found')+`<div class="empty">This screen is not part of the demo. <button class="lnk" data-go="home">Go home</button></div>`);body=layout(S.app,f());}
   }catch(err){console.error(err);body=`<div class="empty">Something went wrong on this screen. <button class="lnk" data-go="home">Back to modules</button></div>`}
   const fa=document.activeElement,key=fa&&fa.dataset&&fa.dataset.input,pos=key?fa.selectionStart:0;
@@ -1099,6 +1235,7 @@ const A={
  forgot(){S.modal='forgot';render()}, sso(){login('SSO')}, profile(){S.menu=null;S.modal='profile';render()},
  copilot(){S.copilot=!S.copilot;render()}, close(){S.modal=null;S.drawer=null;render()}, closeov(){A.close()},
  toast(a){toast(a)},
+ jump(k){const it=MAPFLAT[+k];if(!it)return;if(it[2]==='login'){A.logout();return}S.pendingModal=null;S.pendingDrawer=null;it[3]&&it[3]();S.q='';const m=S.pendingModal,d=S.pendingDrawer;S.pendingModal=S.pendingDrawer=null;go(it[2]);if(m||d){S.modal=m||null;S.drawer=d||null;render()}},
  login(){const em=root.querySelector('.lform input');login('',em&&em.value)},
  info(a){S.modal='info:'+a;render()},
  chatSend(){const i=root.querySelector('.cpanel input');const q=i&&i.value.trim();if(!q){i&&i.focus();return}A.ask(q);setTimeout(()=>root.querySelector('.cpanel input')?.focus(),0)},
@@ -1156,6 +1293,7 @@ const A={
  deResp(a){S.de.decision=a;render()},
  deSubmitResp(){const t=root.querySelector('.card textarea');if(S.de.decision==='reject'&&!(t&&t.value.trim())){document.getElementById('resperr').innerHTML='<div class="alert er mt">Rejection rationale is missing. Submission is blocked.</div>';return}toast('Response submitted · routed to Sarah Jenkins');routeTo('de-rem')},
  newClient(){S.wiz={step:1,intFixed:false};routeTo('ad-clients-new')},
+ wizGo2(a){S.wiz.step=+a;routeTo('ad-clients-new')},
  wizStep(a){S.wiz.step=+a+1;render();window.scrollTo(0,0)}, wizGo(a){S.wiz.step=+a;render();window.scrollTo(0,0)},
  fixInt(){S.wiz.intFixed=true;toast('SMTP relay configured · integration milestone complete')},
  activateAsk(){S.modal='activate';render()},
@@ -1209,7 +1347,7 @@ setInterval(()=>{let ch=false;const r=S.route;
   if(r==='oe-setup-connector-running'&&S.conn.run<100){S.conn.run=Math.min(100,S.conn.run+4);ch=true}
   if(ch&&!S.modal&&!S.drawer) render();
 },300);
-window.addEventListener('popstate',()=>{let h='';try{h=location.hash.slice(1)}catch(e){}if(h&&h!==S.route){if(!S.user&&h!=='login')S.user={name:'Emma Vance',ini:'EV',role:'Control Tester',email:'emma.vance@client.com'};S.route=h;render()}});
+window.addEventListener('popstate',()=>{let h='';try{h=location.hash.slice(1)}catch(e){}if(h&&h!==S.route){if(!S.user&&h!=='login')S.user={name:'Emma Vance',ini:'EV',role:'Control Tester',email:'emma.vance@client.com'};S.route=h;S.modal=null;S.drawer=null;S.menu=null;S.enter=true;render()}});
 {let h='';try{h=location.hash.slice(1)}catch(e){}if(h&&h!=='login'&&(SCREENS[h])){S.user={name:'Emma Vance',ini:'EV',role:'Control Tester',email:'emma.vance@client.com'};S.route=h}}
 render();
 
