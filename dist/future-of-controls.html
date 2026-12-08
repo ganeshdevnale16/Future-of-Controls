@@ -452,10 +452,10 @@ ${field('Email or User ID','emma.vance@client.com',{ph:'name@company.com'})}
 <div style="text-align:center;font-size:11px" class="mut">© Future of Controls · Secure enterprise access · Demo build</div></form></div></div>`;
 
 SCREENS.home=()=>{
-  const t=[['compass','Design Effectiveness','Module 2 · assess control design, gaps and remediation.','de-exec'],['gear','Operating Effectiveness','Module 1 · agentic and manual control testing, review and sign-off.','oe-exec'],['users','Admin Management','Deloitte platform administration: clients, modules, limits.','ad-dash']];
+  const t=[['list','Control Rationalization','',''],['compass','Design Effectiveness','Module 2 · assess control design, gaps and remediation.','de-exec'],['gear','Operating Effectiveness','Module 1 · agentic and manual control testing, review and sign-off.','oe-exec'],['chart','Reporting','',''],['users','Admin Management','Deloitte platform administration: clients, modules, limits.','ad-dash']];
   return `<div class="page ${S.enter?'enter':''}"><div class="launch-top between">${'<div>'+logo()+'<div style="color:#fff;font-weight:700;font-size:15px;margin-top:6px">FUTURE OF CONTROLS</div></div>'}</div>
   
-  <div class="tiles">${t.map(([i,n,d,r])=>`<button class="tile" data-go="${r}"><span class="ti">${ic(i,22)}</span><b>${n.replace(' ','<br>')}</b></button>`).join('')}</div></div>`;
+  <div class="tiles">${t.map(([i,n,d,r])=>(r?`<button class="tile" data-go="${r}">`:`<button class="tile" data-act="inProgress" data-a="${n}">`)+`<span class="ti">${ic(i,22)}</span><b>${n.replace(' ','<br>')}</b></button>`).join('')}</div></div>`;
 };
 
 </script>
@@ -1047,6 +1047,7 @@ function modalHTML(){
   if(m==='activate') return modal('Activate Client?',`<p>This will enable the configured Future of Controls modules for <b>Client - Retail India (RET-01)</b> and send the invitation to Rohan Mehta.</p><div class="alert ok">Client is ready for activation.</div>`,`<button class="btn" data-act="close">Cancel</button><button class="btn p" data-act="activate">Activate Client</button>`,'sm');
   if(m==='pickCtrls') return modal('Select controls for this job',`${ctrlTable(true)}`,`<span class="sub sp">${S.selCtrls.size} selected</span><button class="btn p" data-act="close">Done</button>`,'lg');
   if(m==='profile') return modal('Profile',`<div class="row"><span class="ficon" style="width:48px;height:48px;border-radius:50%;font-size:14px">${S.app==='ad'?'DA':esc(S.user?.ini||'EV')}</span><div><b>${S.app==='ad'?'Deloitte Platform Admin':esc(S.user?.name||'')}</b><div class="sub">${S.app==='ad'?'Platform Manager':esc(S.user?.role||'')} · ${esc(S.user?.email||'')}</div></div></div><div class="grid g2 mt">${kpi('Module',APPNAME[S.app]||'—','','dk')}${kpi('Session','MFA · Active','','dk')}</div>`,`<button class="btn" data-go="home">Switch module</button><button class="btn r" data-act="logout">Sign out</button>`,'sm');
+  if(m.startsWith('prog:')){const n=m.slice(5);return modal(n,`<div style="text-align:center;padding:8px 0"><span class="ficon" style="width:52px;height:52px;border-radius:10px;margin:0 auto">${ic('clock',24)}</span><h3 style="margin:14px 0 6px">This module is in progress</h3><p class="sub" style="margin:0">${n} isn't available in this demo yet. It will be added in a future update.</p></div>`,`<button class="btn p" data-act="close">OK</button>`,'sm')}
   if(m.startsWith('info:')){const h=m.endsWith('help');return modal(h?'Help & Support':'Privacy & Security',h?`<p>Need help with the demo? Every screen is reachable from the sidebar; each also has its own link (for example <b>#oe-testing-ws</b>).</p><p class="sub">Support desk: controls-support@client.com · Mon–Fri, 09:00–18:00 IST</p>`:`<p>Access is protected by SSO and MFA. All activity is written to the immutable audit trail and evidence is encrypted at rest.</p><p class="sub">This demo runs entirely in your browser and stores no data.</p>`,`<button class="btn p" data-act="close">Got it</button>`,'sm')}
   if(m==='forgot') return modal('Reset password',`${field('Email or User ID','emma.vance@client.com')}<p class="sub">We will send a reset link to the registered address.</p>`,`<button class="btn" data-act="close">Cancel</button><button class="btn p" data-act="saveDrawer" data-a="Reset link sent">Send link</button>`,'sm');
   return '';
@@ -1084,6 +1085,7 @@ const A={
  forgot(){S.modal='forgot';render()}, sso(){login('SSO')}, profile(){S.menu=null;S.modal='profile';render()},
  copilot(){S.copilot=!S.copilot;render()}, close(){S.modal=null;S.drawer=null;render()}, closeov(){A.close()},
  toast(a){toast(a)},
+ inProgress(a){S.modal='prog:'+a;render()},
  login(){const em=root.querySelector('.lform input');login('',em&&em.value)},
  info(a){S.modal='info:'+a;render()},
  chatSend(){const i=root.querySelector('.cpanel input');const q=i&&i.value.trim();if(!q){i&&i.focus();return}A.ask(q);setTimeout(()=>root.querySelector('.cpanel input')?.focus(),0)},

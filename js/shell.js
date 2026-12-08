@@ -56,8 +56,8 @@ ${field('Email or User ID','emma.vance@client.com',{ph:'name@company.com'})}
 <div style="text-align:center;font-size:11px" class="mut">© Future of Controls · Secure enterprise access · Demo build</div></form></div></div>`;
 
 SCREENS.home=()=>{
-  const t=[['compass','Design Effectiveness','Module 2 · assess control design, gaps and remediation.','de-exec'],['gear','Operating Effectiveness','Module 1 · agentic and manual control testing, review and sign-off.','oe-exec'],['users','Admin Management','Deloitte platform administration: clients, modules, limits.','ad-dash']];
+  const t=[['list','Control Rationalization','',''],['compass','Design Effectiveness','Module 2 · assess control design, gaps and remediation.','de-exec'],['gear','Operating Effectiveness','Module 1 · agentic and manual control testing, review and sign-off.','oe-exec'],['chart','Reporting','',''],['users','Admin Management','Deloitte platform administration: clients, modules, limits.','ad-dash']];
   return `<div class="page ${S.enter?'enter':''}"><div class="launch-top between">${'<div>'+logo()+'<div style="color:#fff;font-weight:700;font-size:15px;margin-top:6px">FUTURE OF CONTROLS</div></div>'}</div>
   
-  <div class="tiles">${t.map(([i,n,d,r])=>`<button class="tile" data-go="${r}"><span class="ti">${ic(i,22)}</span><b>${n.replace(' ','<br>')}</b></button>`).join('')}</div></div>`;
+  <div class="tiles">${t.map(([i,n,d,r])=>(r?`<button class="tile" data-go="${r}">`:`<button class="tile" data-act="inProgress" data-a="${n}">`)+`<span class="ti">${ic(i,22)}</span><b>${n.replace(' ','<br>')}</b></button>`).join('')}</div></div>`;
 };
