@@ -31,42 +31,15 @@ SCREENS['oe-exec']=()=>{
   <div class="grid g4">${[['US SOX',94],['ICFR',97],['RCSA',92],['SOC',90]].map(([p,v])=>`<div class="kpi"><div class="l">${p}</div><div class="v">${v}%</div>${bar(v)}</div>`).join('')}</div></div>`;
 };
 
-SCREENS['oe-dash']=()=>pageTop('Executive Reports & Analytics')+
- `<div class="fbox" style="grid-template-columns:repeat(4,minmax(0,1fr))">${FILTERS.map(f=>sel(f,['All','US SOX','ICFR','IFC'])).join('')}${sel('',['Date range: Oct 1 – Oct 31','Date range: Q3 FY26','Date range: FY 2026'])}</div>
- <div class="gh">Control Testing Overview</div>
- <div class="grid g6">${kpi('Ready to test','940','In current audit scope')}${kpi('Controls tested','940','In current audit scope')}${kpi('Not started','470','In current audit scope')}${kpi('Progress','470','In current audit scope')}${kpi('Pass','842','89.5% effective rate')}${kpi('Fail','98','10.5% exception rate','red')}</div>
- <div class="gh">Control Review Overview</div>
- <div class="grid g5">${kpi('Ready to review','940')}${kpi('Controls reviewed','940')}${kpi('Not started','470')}${kpi('Progress','470')}${kpi('Re-testing required','50')}</div>
- <div class="grid g2 mt24">
-  <div class="card"><h3 style="color:var(--g2)">Control By Program</h3>${brow('US SOX','842',84)}${brow('ICFR','728',68,'#ED8B00')}${brow('IFC','685',64,'#EFAD44')}${brow('Others','650',60,'#E7D668')}</div>
-  <div class="card"><h3 style="color:var(--g2)">Test Status Overview (Agentic+Manual)</h3>${brow('Completed','842',75)}${brow('Review Pending','470',38,'#ED8B00')}${brow('Population Pending','34',18,'#EF8A11')}${brow('Testing Pending','28',15,'#EF8A11')}${brow('Re-test Required','15',8,'#DA291C')}</div>
-  <div class="card"><h3 style="color:var(--g2)">Pending With</h3>${brow('Tester','42',24)}${brow('Reviewer','35',20)}</div>
-  <div class="card"><h3 style="color:var(--g2)">Control Aging Distribution</h3><div class="vbars">${[[420,'#046A38','0–3 Days'],[280,'#86BC25','4–7 Days'],[145,'#ED8B00','8–15 Days'],[86,'#EF8A11','16–30 Days'],[12,'#DA291C','>30 Days']].map(([v,c,l])=>`<div><b>${v}</b><i style="height:${v/420*100}px;background:${c}"></i>${l}</div>`).join('')}</div></div>
-  <div class="card"><h3 style="color:var(--g2)">Evidence Validation Status</h3>${donut([[1842,'#86BC25'],[342,'#ED8B00'],[266,'#DA291C']],'75%','Validated')}<div class="leg"><span><i style="background:#86BC25"></i>Validated<b>1,842</b></span><span><i style="background:#ED8B00"></i>Pending<b>342</b></span><span><i style="background:#DA291C"></i>Failed<b>266</b></span></div></div>
-  <div class="card"><h3 style="color:var(--g2)">Pass / Fail / Exception</h3>${donut([[410,'#86BC25'],[35,'#ED8B00'],[25,'#97999B']],'410 / 35 / 25','outcomes')}<div class="leg"><span><i style="background:#86BC25"></i>Pass<b>410</b></span><span><i style="background:#ED8B00"></i>Fail<b>35</b></span><span><i style="background:#97999B"></i>Exception<b>25</b></span></div></div>
- </div>
- <div class="card mt"><h3 style="color:var(--g2)">Phase-wise Deep Dive</h3>${table(['Phase','Progress','Completed','Pending','Avg TAT','Action'],[['Population',95,920,20,'1.2d'],['Sample Selection',90,900,40,'1.5d'],['Evidence',80,850,90,'2.4d'],['Review',55,690,250,'2.1d']].map(([a,p,c,d,t])=>tr([`<b>${a}</b>`,`<div class="row" style="flex-wrap:nowrap"><div class="sp" style="min-width:140px">${bar(p)}</div><span class="mut">${p}%</span></div>`,c,`<span style="color:var(--amb)">${d}</span>`,t,`<button class="lnk" data-go="oe-testing">View Details</button>`])))}</div>`;
-
 /* ---------- Industry & testing setup ---------- */
 const IND=['Banking & Financial Services','Insurance','Industrial Products / Manufacturing','Retail','Technology','Energy & Utilities','Healthcare','Automotive','Telecommunications','Other'];
 const PROGS=['US SOX','IFC','ICFR','J-SOX','UK SOX','RCSA','UAE ICFR Requirement','Other'];
 const tmplRows=()=>[...S.setup.progs].slice(0,4).map(p=>tr([p,'Manufacturing',`<b>${p} Manufacturing RCM</b>`,p==='US SOX'?'v1.2':'v1.1',`<button class="lnk" data-act="toast" data-a="${p} Manufacturing RCM template downloaded">Download</button>`]));
 const setupSteps=['Download Template','Upload Updated File','Import & Validate'];
-SCREENS['oe-setup']=()=>pageTop('Industry & Control Program Setup','Select the applicable industry and Control programs to configure your control-testing environment.')+
- `<div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div>
- <div class="card"><h3>Section A: Industry Selection</h3><div class="grid g3">${IND.map(i=>`<button class="pick ${S.setup.industry===i?'on':''}" data-act="pickInd" data-a="${esc(i)}"><span class="rd"></span>${i}</button>`).join('')}</div></div>
- <div class="card"><h3>Section B: Control Program Selection</h3><div class="grid g4">${PROGS.map(p=>`<button class="pick ${S.setup.progs.has(p)?'on':''}" data-act="pickProg" data-a="${esc(p)}"><span class="rd" style="border-radius:3px"></span>${p}</button>`).join('')}</div>
- <div class="alert in mt">${ic('alert',14)} Business rule: Industry and Control Program must be selected before controls can be uploaded.</div></div>
- <div class="card"><h3>Section C: Standard RCM Templates</h3>${table(['Control Program','Industry','Template','Version','Action'],tmplRows())}</div></div>
- <div><div class="card" style="position:sticky;top:20px"><h3>Configuration Summary</h3><div class="kv" style="grid-template-columns:1fr"><div><span>Selected industry</span><b>${S.setup.industry}</b></div><div><span>Active control programs</span><div class="row mt8" style="gap:6px">${[...S.setup.progs].map(p=>bdg(p,'ok')).join('')||'<span class="mut">None</span>'}</div></div><div><span>Status</span>${S.setup.progs.size?bdg('Configuration Ready','ok'):bdg('Incomplete','wn')}</div></div>
- <button class="btn p blk mt24" ${S.setup.progs.size?'':'disabled'} data-act="confirmSetup">Confirm Configuration</button>
- <div class="sub mt" style="text-align:center">Prefer to bring your own controls?</div>
- <div class="grid mt8"><button class="btn o" data-go="oe-setup-connector">${ic('plug',14)} Custom Connector</button><button class="btn o" data-go="oe-setup-custom">${ic('upload',14)} Upload Custom RCM</button></div></div></div></div>`;
-
-SCREENS['oe-setup-download']=()=>pageTop('Industry & Control Program Setup','Custom Configuration')+stepper(setupSteps,0,'setupStep')+
+SCREENS['oe-setup']=()=>pageTop('Industry & Control Program Setup','Custom Configuration')+stepper(setupSteps,0,'setupStep')+
  `<div class="grid mt" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div class="card"><h3>Available Templates</h3>${table(['Control Program','Industry','Template Name','Version','Action'],tmplRows())}
  <div class="alert in mt">Download the template, fill in your control details following the column headers, then proceed to upload.</div><div class="foot"><button class="btn p" data-go="oe-setup-upload">Next: Upload File →</button></div></div>
- <div class="card"><h3>Configuration Summary</h3><div class="kv" style="grid-template-columns:1fr"><div><span>Selected Industry</span><b>${S.setup.industry}</b></div><div><span>Active Control Programs</span><b>${[...S.setup.progs].join(', ')}</b></div><div><span>Templates</span><b>RCM · GEN</b></div></div><button class="lnk mt" data-go="oe-setup">Change selection</button></div></div>
+ <div class="card"><h3>Configuration Summary</h3><div class="kv" style="grid-template-columns:1fr"><div><span>Selected Industry</span><b>${S.setup.industry}</b></div><div><span>Active Control Programs</span><b>${[...S.setup.progs].join(', ')}</b></div><div><span>Templates</span><b>RCM · GEN</b></div></div></div></div>
  <div class="card"><h3>Alternative Data Import Options</h3><div class="grid g2"><div class="card" style="margin:0"><b>Custom Connector</b><p class="sub">Connect to your existing control repository and automatically import controls. Supports ServiceNow, SAP, Workiva, and more.</p><button class="btn o" data-go="oe-setup-connector">Configure Connector</button></div><div class="card" style="margin:0"><b>Upload Custom RCM</b><p class="sub">Upload your organization's existing Risk Control Matrix and map fields to import controls.</p><button class="btn o" data-go="oe-setup-custom">Upload Custom RCM</button></div></div></div>`;
 
 const mapRows=[['Control ID','ctrl_id','Unique control identifier'],['Control Description','control_desc_long','Full text description of control activity'],['Testing Strategy','strategy_type','Methods (e.g. Inquiry, Inspection)'],['Control Frequency','freq','Daily, Weekly, Monthly etc.'],['Risk Id','risk_id','Unique risk identifier'],['Risk Description','risk_desc','Risk narrative mitigated by control']];
@@ -79,7 +52,7 @@ SCREENS['oe-setup-upload']=()=>{
    fileLine('US_SOX_Manufacturing_RCM.xlsx','245 KB • Ready to validate',bdg('Uploaded','ok'))+
    `<h3 class="mt24">Required Field Configurations</h3>${table(['RCM Field','Map to Uploaded Header','Description','Required Validation'],mapRows.map(([a,b,c])=>tr([`<b>${a}</b>`,`<div class="sel" style="height:30px"><select><option>${b}</option><option>column_${b}</option></select></div>`,c,`<label class="chk"><input type="checkbox" checked> Enforce strict check</label>`])))}
    <div class="card" style="background:var(--soft)"><h3>Pre-upload Check</h3><div class="kv"><div><span>Total rows detected</span><b>250 rows</b></div><div><span>File format</span><b>Valid (Excel) ✓</b></div><div><span>Required columns found</span><b>Yes ✓</b></div></div></div>`}
-  <div class="foot"><button class="btn" data-go="oe-setup-download">Back to Download</button><button class="btn p" ${u<100?'disabled':''} data-act="validateRCM">Upload & Validate →</button></div></div>`;
+  <div class="foot"><button class="btn" data-go="oe-setup">Back to Download</button><button class="btn p" ${u<100?'disabled':''} data-act="validateRCM">Upload & Validate →</button></div></div>`;
 };
 
 const nonTestable=[['C-018','No measurable evidence source configured'],['C-042','Testing period is missing or invalid'],['C-067','Frequency is not mapped to an agentic testing cadence'],['C-091','Control owner or approver is not assigned'],['C-112','No automated evidence source is available'],['C-128','Control narrative is incomplete or unclear'],['C-143','Control is marked as inactive or archived'],['C-156','Testing scope is not aligned to the control objective']];

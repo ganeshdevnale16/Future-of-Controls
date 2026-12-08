@@ -315,7 +315,8 @@ const S={
 };
 let toastT;
 function toast(t){S.toast=t;clearTimeout(toastT);render();toastT=setTimeout(()=>{S.toast=null;render()},2600)}
-function go(r){S.route=r;S.modal=null;S.drawer=null;S.menu=null;S.enter=true;try{if(location.hash!=='#'+r)history.pushState(null,'','#'+r)}catch(e){}render();try{window.scrollTo(0,0)}catch(e){}}
+const ALIAS={'oe-dash':'oe-exec','de-dash':'de-exec','oe-setup-download':'oe-setup'};
+function go(r){r=ALIAS[r]||r;S.route=r;S.modal=null;S.drawer=null;S.menu=null;S.enter=true;try{if(location.hash!=='#'+r)history.pushState(null,'','#'+r)}catch(e){}render();try{window.scrollTo(0,0)}catch(e){}}
 
 /* ---------- icons ---------- */
 const P={
@@ -360,7 +361,7 @@ const CHIPOPTS={'Procure to Pay':['Order to Cash','Record to Report','Hire to Re
 const chips=a=>`<div class="row" style="gap:8px">${a.map(x=>`<label class="chip"><select data-chip="${esc(x)}" aria-label="${esc(x)}"><option>${x}</option><option>All</option>${(CHIPOPTS[x]||['Option A','Option B']).map(o=>`<option>${o}</option>`).join('')}</select></label>`).join('')}</div>`;
 const bdgMap={pass:'ok',completed:'ok',complete:'ok',active:'ok',connected:'ok',success:'ok',received:'ok',processed:'ok',reviewed:'ok',approved:'ok','deloitte approved':'ok',passed:'ok',effective:'ok',latest:'ok',readable:'ok',ready:'ok',closed:'ok',ok:'ok',enabled:'ok',accepted:'ok','on track':'ok',
  'in progress':'in','in review':'in','under review':'in',running:'in',processing:'in',delivered:'in',scheduled:'in',invite:'in',onboarding:'in','pending closure':'in',
- pending:'wn','pending review':'wn','pending approval':'wn','evidence pending':'wn',warning:'wn',retrying:'wn','completed with warnings':'wn',warnings:'wn',draft:'wn',modified:'wn',override:'wn',returned:'wn','sent back':'wn','not started':'nt',archived:'nt',retired:'nt',locked:'nt',disabled:'nt','not configured':'nt','not applicable':'nt',deactivated:'nt',
+ pending:'wn','pending review':'wn','pending approval':'wn','pending sign-off':'wn','signed off':'ok','evidence pending':'wn',warning:'wn',retrying:'wn','completed with warnings':'wn',warnings:'wn',draft:'wn',modified:'wn',override:'wn',returned:'wn','sent back':'wn','not started':'nt',archived:'nt',retired:'nt',locked:'nt',disabled:'nt','not configured':'nt','not applicable':'nt',deactivated:'nt',
  fail:'er',failed:'er',exception:'er',offline:'er',suspended:'er',overdue:'er',overlimit:'er',block:'er',ineffective:'er',high:'er','not effective':'er',critical:'er',unreadable:'er',escalated:'er','gap identified':'wn',medium:'wn',low:'ok',satisfactory:'ok','remediation required':'er'};
 const bdg=(t,k)=>`<span class="bdg ${k||bdgMap[String(t).toLowerCase()]||'nt'}">${esc(t)}</span>`;
 function table(cols,rows,opt={}){
@@ -386,8 +387,8 @@ const ctrlHead=(id,title,meta,extra='')=>`<div class="card" style="background:va
 
 /* ================= SHELL ================= */
 const NAV={
- oe:[['oe-exec','Executive Dashboard','rep'],['oe-dash','Dashboard','dash'],['oe-setup','Industry & Testing','globe'],['oe-controls','Control Overview','db'],['oe-testing','Testing','check'],['oe-review','Review','eye'],['oe-rem','Remediation Tracker','list'],['oe-report','Report','rep'],['oe-audit','Audit Trail','audit']],
- de:[['de-dash','Dashboard','dash'],['de-exec','Executive Dashboard','rep'],['de-analyze','Analyze','compass'],['de-controls','Control Master','db'],['de-batch','Assessment','check'],['de-review','Review','eye'],['de-report','Report & Export','rep'],['de-rem','Remediation Tracker','list'],['de-notif','Notifications & Escalations','bell'],['de-audit','Audit Trail','audit']],
+ oe:[['oe-exec','Executive Dashboard','rep'],['oe-setup','Industry & Testing','globe'],['oe-controls','Control Overview','db'],['oe-testing','Testing','check'],['oe-review','Review','eye'],['oe-rem','Remediation Tracker','list'],['oe-report','Report','rep'],['oe-audit','Audit Trail','audit']],
+ de:[['de-exec','Executive Dashboard','rep'],['de-analyze','Analyze','compass'],['de-controls','Control Master','db'],['de-batch','Assessment','check'],['de-review','Review','eye'],['de-report','Report & Export','rep'],['de-rem','Remediation Tracker','list'],['de-notif','Notifications & Escalations','bell'],['de-audit','Audit Trail','audit']],
  ad:[['ad-dash','Dashboard','dash'],['ad-clients','Client Management','globe'],['ad-modules','Module & Entitlement','db'],['ad-users','User & Role Management','user'],['ad-industry','Industry Master','globe'],['ad-programs','Testing Program Master','check'],['ad-rcm','RCM Template Master','rep'],['ad-limits','Limits & Quotas','swap'],['ad-integrations','Integration Management','ext'],['ad-audit','Audit & Activity Log','audit']]
 };
 const APPNAME={oe:'Operating Effectiveness',de:'Design Effectiveness',ad:'Deloitte Administration'};
@@ -442,7 +443,7 @@ ${field('Email or User ID','emma.vance@client.com',{ph:'name@company.com'})}
 <div style="text-align:center;font-size:11px" class="mut">© Future of Controls · Secure enterprise access · Demo build</div></form></div></div>`;
 
 SCREENS.home=()=>{
-  const t=[['list','Control Rationalization','Analyze RCMs, create controls from SOPs and walkthroughs.','de-analyze'],['compass','Design Effectiveness','Module 2 · assess control design, gaps and remediation.','de-dash'],['gear','Operating Effectiveness','Module 1 · agentic and manual control testing, review, approval.','oe-dash'],['chart','Reporting','Generate immutable OE reports from approved jobs.','oe-report'],['users','Admin Management','Deloitte platform administration: clients, modules, limits.','ad-dash'],['layers','Screen Map','Every wireframe screen in one list — open any of them directly.','map']];
+  const t=[['list','Control Rationalization','Analyze RCMs, create controls from SOPs and walkthroughs.','de-analyze'],['compass','Design Effectiveness','Module 2 · assess control design, gaps and remediation.','de-exec'],['gear','Operating Effectiveness','Module 1 · agentic and manual control testing, review and sign-off.','oe-exec'],['chart','Reporting','Generate immutable OE reports from approved jobs.','oe-report'],['users','Admin Management','Deloitte platform administration: clients, modules, limits.','ad-dash'],['layers','Screen Map','Every wireframe screen in one list — open any of them directly.','map']];
   return `<div class="page ${S.enter?'enter':''}"><div class="launch-top between">${'<div>'+logo()+'<div style="color:#fff;font-weight:700;font-size:15px;margin-top:6px">FUTURE OF CONTROLS</div></div>'}<div class="row" style="color:#fff"><span>${esc(S.user?.name||'')}</span><button class="btn sm" data-act="menu" data-a="theme">Theme</button>${S.menu==='theme'?'<div style="position:relative">'+menuHTML()+'</div>':''}<button class="btn sm" data-act="logout">Sign out</button></div></div>
   <div style="padding:30px 64px 0"><h1 style="margin:0;font-size:24px">Choose a workspace</h1><p class="sub" style="margin:6px 0 0">Signed in as ${esc(S.user?.email||'')}. Every module runs on illustrative demo data.</p></div>
   <div class="tiles">${t.map(([i,n,d,r])=>`<button class="tile" data-go="${r}"><span class="ti">${ic(i,22)}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div></div>`;
@@ -484,42 +485,15 @@ SCREENS['oe-exec']=()=>{
   <div class="grid g4">${[['US SOX',94],['ICFR',97],['RCSA',92],['SOC',90]].map(([p,v])=>`<div class="kpi"><div class="l">${p}</div><div class="v">${v}%</div>${bar(v)}</div>`).join('')}</div></div>`;
 };
 
-SCREENS['oe-dash']=()=>pageTop('Executive Reports & Analytics')+
- `<div class="fbox" style="grid-template-columns:repeat(4,minmax(0,1fr))">${FILTERS.map(f=>sel(f,['All','US SOX','ICFR','IFC'])).join('')}${sel('',['Date range: Oct 1 – Oct 31','Date range: Q3 FY26','Date range: FY 2026'])}</div>
- <div class="gh">Control Testing Overview</div>
- <div class="grid g6">${kpi('Ready to test','940','In current audit scope')}${kpi('Controls tested','940','In current audit scope')}${kpi('Not started','470','In current audit scope')}${kpi('Progress','470','In current audit scope')}${kpi('Pass','842','89.5% effective rate')}${kpi('Fail','98','10.5% exception rate','red')}</div>
- <div class="gh">Control Review Overview</div>
- <div class="grid g5">${kpi('Ready to review','940')}${kpi('Controls reviewed','940')}${kpi('Not started','470')}${kpi('Progress','470')}${kpi('Re-testing required','50')}</div>
- <div class="grid g2 mt24">
-  <div class="card"><h3 style="color:var(--g2)">Control By Program</h3>${brow('US SOX','842',84)}${brow('ICFR','728',68,'#ED8B00')}${brow('IFC','685',64,'#EFAD44')}${brow('Others','650',60,'#E7D668')}</div>
-  <div class="card"><h3 style="color:var(--g2)">Test Status Overview (Agentic+Manual)</h3>${brow('Completed','842',75)}${brow('Review Pending','470',38,'#ED8B00')}${brow('Population Pending','34',18,'#EF8A11')}${brow('Testing Pending','28',15,'#EF8A11')}${brow('Re-test Required','15',8,'#DA291C')}</div>
-  <div class="card"><h3 style="color:var(--g2)">Pending With</h3>${brow('Tester','42',24)}${brow('Reviewer','35',20)}</div>
-  <div class="card"><h3 style="color:var(--g2)">Control Aging Distribution</h3><div class="vbars">${[[420,'#046A38','0–3 Days'],[280,'#86BC25','4–7 Days'],[145,'#ED8B00','8–15 Days'],[86,'#EF8A11','16–30 Days'],[12,'#DA291C','>30 Days']].map(([v,c,l])=>`<div><b>${v}</b><i style="height:${v/420*100}px;background:${c}"></i>${l}</div>`).join('')}</div></div>
-  <div class="card"><h3 style="color:var(--g2)">Evidence Validation Status</h3>${donut([[1842,'#86BC25'],[342,'#ED8B00'],[266,'#DA291C']],'75%','Validated')}<div class="leg"><span><i style="background:#86BC25"></i>Validated<b>1,842</b></span><span><i style="background:#ED8B00"></i>Pending<b>342</b></span><span><i style="background:#DA291C"></i>Failed<b>266</b></span></div></div>
-  <div class="card"><h3 style="color:var(--g2)">Pass / Fail / Exception</h3>${donut([[410,'#86BC25'],[35,'#ED8B00'],[25,'#97999B']],'410 / 35 / 25','outcomes')}<div class="leg"><span><i style="background:#86BC25"></i>Pass<b>410</b></span><span><i style="background:#ED8B00"></i>Fail<b>35</b></span><span><i style="background:#97999B"></i>Exception<b>25</b></span></div></div>
- </div>
- <div class="card mt"><h3 style="color:var(--g2)">Phase-wise Deep Dive</h3>${table(['Phase','Progress','Completed','Pending','Avg TAT','Action'],[['Population',95,920,20,'1.2d'],['Sample Selection',90,900,40,'1.5d'],['Evidence',80,850,90,'2.4d'],['Review',55,690,250,'2.1d']].map(([a,p,c,d,t])=>tr([`<b>${a}</b>`,`<div class="row" style="flex-wrap:nowrap"><div class="sp" style="min-width:140px">${bar(p)}</div><span class="mut">${p}%</span></div>`,c,`<span style="color:var(--amb)">${d}</span>`,t,`<button class="lnk" data-go="oe-testing">View Details</button>`])))}</div>`;
-
 /* ---------- Industry & testing setup ---------- */
 const IND=['Banking & Financial Services','Insurance','Industrial Products / Manufacturing','Retail','Technology','Energy & Utilities','Healthcare','Automotive','Telecommunications','Other'];
 const PROGS=['US SOX','IFC','ICFR','J-SOX','UK SOX','RCSA','UAE ICFR Requirement','Other'];
 const tmplRows=()=>[...S.setup.progs].slice(0,4).map(p=>tr([p,'Manufacturing',`<b>${p} Manufacturing RCM</b>`,p==='US SOX'?'v1.2':'v1.1',`<button class="lnk" data-act="toast" data-a="${p} Manufacturing RCM template downloaded">Download</button>`]));
 const setupSteps=['Download Template','Upload Updated File','Import & Validate'];
-SCREENS['oe-setup']=()=>pageTop('Industry & Control Program Setup','Select the applicable industry and Control programs to configure your control-testing environment.')+
- `<div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div>
- <div class="card"><h3>Section A: Industry Selection</h3><div class="grid g3">${IND.map(i=>`<button class="pick ${S.setup.industry===i?'on':''}" data-act="pickInd" data-a="${esc(i)}"><span class="rd"></span>${i}</button>`).join('')}</div></div>
- <div class="card"><h3>Section B: Control Program Selection</h3><div class="grid g4">${PROGS.map(p=>`<button class="pick ${S.setup.progs.has(p)?'on':''}" data-act="pickProg" data-a="${esc(p)}"><span class="rd" style="border-radius:3px"></span>${p}</button>`).join('')}</div>
- <div class="alert in mt">${ic('alert',14)} Business rule: Industry and Control Program must be selected before controls can be uploaded.</div></div>
- <div class="card"><h3>Section C: Standard RCM Templates</h3>${table(['Control Program','Industry','Template','Version','Action'],tmplRows())}</div></div>
- <div><div class="card" style="position:sticky;top:20px"><h3>Configuration Summary</h3><div class="kv" style="grid-template-columns:1fr"><div><span>Selected industry</span><b>${S.setup.industry}</b></div><div><span>Active control programs</span><div class="row mt8" style="gap:6px">${[...S.setup.progs].map(p=>bdg(p,'ok')).join('')||'<span class="mut">None</span>'}</div></div><div><span>Status</span>${S.setup.progs.size?bdg('Configuration Ready','ok'):bdg('Incomplete','wn')}</div></div>
- <button class="btn p blk mt24" ${S.setup.progs.size?'':'disabled'} data-act="confirmSetup">Confirm Configuration</button>
- <div class="sub mt" style="text-align:center">Prefer to bring your own controls?</div>
- <div class="grid mt8"><button class="btn o" data-go="oe-setup-connector">${ic('plug',14)} Custom Connector</button><button class="btn o" data-go="oe-setup-custom">${ic('upload',14)} Upload Custom RCM</button></div></div></div></div>`;
-
-SCREENS['oe-setup-download']=()=>pageTop('Industry & Control Program Setup','Custom Configuration')+stepper(setupSteps,0,'setupStep')+
+SCREENS['oe-setup']=()=>pageTop('Industry & Control Program Setup','Custom Configuration')+stepper(setupSteps,0,'setupStep')+
  `<div class="grid mt" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div class="card"><h3>Available Templates</h3>${table(['Control Program','Industry','Template Name','Version','Action'],tmplRows())}
  <div class="alert in mt">Download the template, fill in your control details following the column headers, then proceed to upload.</div><div class="foot"><button class="btn p" data-go="oe-setup-upload">Next: Upload File →</button></div></div>
- <div class="card"><h3>Configuration Summary</h3><div class="kv" style="grid-template-columns:1fr"><div><span>Selected Industry</span><b>${S.setup.industry}</b></div><div><span>Active Control Programs</span><b>${[...S.setup.progs].join(', ')}</b></div><div><span>Templates</span><b>RCM · GEN</b></div></div><button class="lnk mt" data-go="oe-setup">Change selection</button></div></div>
+ <div class="card"><h3>Configuration Summary</h3><div class="kv" style="grid-template-columns:1fr"><div><span>Selected Industry</span><b>${S.setup.industry}</b></div><div><span>Active Control Programs</span><b>${[...S.setup.progs].join(', ')}</b></div><div><span>Templates</span><b>RCM · GEN</b></div></div></div></div>
  <div class="card"><h3>Alternative Data Import Options</h3><div class="grid g2"><div class="card" style="margin:0"><b>Custom Connector</b><p class="sub">Connect to your existing control repository and automatically import controls. Supports ServiceNow, SAP, Workiva, and more.</p><button class="btn o" data-go="oe-setup-connector">Configure Connector</button></div><div class="card" style="margin:0"><b>Upload Custom RCM</b><p class="sub">Upload your organization's existing Risk Control Matrix and map fields to import controls.</p><button class="btn o" data-go="oe-setup-custom">Upload Custom RCM</button></div></div></div>`;
 
 const mapRows=[['Control ID','ctrl_id','Unique control identifier'],['Control Description','control_desc_long','Full text description of control activity'],['Testing Strategy','strategy_type','Methods (e.g. Inquiry, Inspection)'],['Control Frequency','freq','Daily, Weekly, Monthly etc.'],['Risk Id','risk_id','Unique risk identifier'],['Risk Description','risk_desc','Risk narrative mitigated by control']];
@@ -532,7 +506,7 @@ SCREENS['oe-setup-upload']=()=>{
    fileLine('US_SOX_Manufacturing_RCM.xlsx','245 KB • Ready to validate',bdg('Uploaded','ok'))+
    `<h3 class="mt24">Required Field Configurations</h3>${table(['RCM Field','Map to Uploaded Header','Description','Required Validation'],mapRows.map(([a,b,c])=>tr([`<b>${a}</b>`,`<div class="sel" style="height:30px"><select><option>${b}</option><option>column_${b}</option></select></div>`,c,`<label class="chk"><input type="checkbox" checked> Enforce strict check</label>`])))}
    <div class="card" style="background:var(--soft)"><h3>Pre-upload Check</h3><div class="kv"><div><span>Total rows detected</span><b>250 rows</b></div><div><span>File format</span><b>Valid (Excel) ✓</b></div><div><span>Required columns found</span><b>Yes ✓</b></div></div></div>`}
-  <div class="foot"><button class="btn" data-go="oe-setup-download">Back to Download</button><button class="btn p" ${u<100?'disabled':''} data-act="validateRCM">Upload & Validate →</button></div></div>`;
+  <div class="foot"><button class="btn" data-go="oe-setup">Back to Download</button><button class="btn p" ${u<100?'disabled':''} data-act="validateRCM">Upload & Validate →</button></div></div>`;
 };
 
 const nonTestable=[['C-018','No measurable evidence source configured'],['C-042','Testing period is missing or invalid'],['C-067','Frequency is not mapped to an agentic testing cadence'],['C-091','Control owner or approver is not assigned'],['C-112','No automated evidence source is available'],['C-128','Control narrative is incomplete or unclear'],['C-143','Control is marked as inactive or archived'],['C-156','Testing scope is not aligned to the control objective']];
@@ -728,22 +702,22 @@ SCREENS['oe-testing-ws']=()=>{
 const RV=[['SOX Financials','CTRL-P2P-001','Procurement Dual Authorization','Runner AI','Pass','Pending Review'],['SOC 2 Security','CTRL-SEC-004','Access Control Provisioning','S. Cooper','Fail','In Review'],['GDPR Compliance','CTRL-GDPR-102','Consent Log Verification','Runner AI','Pass','Reviewed'],['Procure to Pay','CTRL-P2P-008','Invoice 3-Way Match Check','M. Vance','Fail','Sent Back'],['Treasury Controls','CTRL-TRE-012','Wire Transfer Approvals','K. Holmes','Pass','Pending Review'],['SOX Financials','CTRL-P2P-011','Journal Entry Verification','Runner AI','Pass','Reviewed'],['HR Controls','CTRL-HR-003','Employee onboarding verification','Runner AI','Pass','Pending Review'],['Tax Compliance','CTRL-TAX-009','Quarterly tax reconciliation','S. Cooper','Pass','In Review']];
 const ASSOC=[['CTL-P2P-001','Three-way match verification for purchase orders above $5,000','Procure to Pay > Procurement','COMPLETED'],['CTL-OTC-005','Credit limit check validation for prospective customer profiles','Order to Cash > Accounts Receivable','IN PROGRESS'],['CTL-FIN-012','Journal entry approval threshold validations for SOX scope','Financial Close > General Ledger','COMPLETED'],['CTL-SEC-020','IAM user access reviews and privileged account auditing','Identity & Access > IAM Verification','NOT STARTED'],['CTL-HR-003','Employee onboarding background verification matching records','Hire to Retire > Core HR','COMPLETED'],['CTL-TAX-009','Quarterly tax calculation reconciliation logs review process','Tax Compliance > State Tax Reporting','IN PROGRESS']];
 SCREENS['oe-review']=()=>{
-  const role=S.rv.role,appr=role==='Approver';const dec=appr?S.ap.decided:S.rv.decided;
-  return pageTop(appr?'Executive Approval Console':'Review Console')+utabs(['Reviewer','Business Owner','Approver'],role,'rvRole')+
-  `<div class="card"><h3>${appr?'Active Approval Pipeline':'Pending & Completed Reviews'}</h3>${table(['Testing Activity','Control ID','Control Description','Tester','Testing Status','Review Status','Action'],RV.map((r,i)=>tr([r[0],`<b>${r[1]}</b>`,r[2],r[3],bdg(r[4]),bdg(dec[i]||(appr&&r[5]==='Reviewed'?'Pending Approval':r[5])),`<button class="btn o sm" data-act="openReview" data-a="${i}">Open</button>`])))}</div>`;
+  const role=S.rv.role,appr=role==='Business Owner';const dec=appr?S.ap.decided:S.rv.decided;
+  return pageTop('Review Console')+utabs(['Reviewer','Business Owner'],role,'rvRole')+
+  `<div class="card"><h3>${appr?'Awaiting Business Owner Sign-off':'Pending & Completed Reviews'}</h3>${table(['Testing Activity','Control ID','Control Description','Tester','Testing Status','Review Status','Action'],RV.map((r,i)=>tr([r[0],`<b>${r[1]}</b>`,r[2],r[3],bdg(r[4]),bdg(dec[i]||(appr&&r[5]==='Reviewed'?'Pending Sign-off':r[5])),`<button class="btn o sm" data-act="openReview" data-a="${i}">Open</button>`])))}</div>`;
 };
 SCREENS['oe-review-detail']=()=>{
-  const i=S.rv.sel??0,r=RV[i],appr=S.rv.role==='Approver';const t=S.rv.tab;const T=appr?['Workpaper','Evidence','Testing Results','Reviewer Changes','Conclusion']:['Workpaper','Evidence','Testing Results','Conclusion'];
+  const i=S.rv.sel??0,r=RV[i],appr=S.rv.role==='Business Owner';const t=S.rv.tab;const T=appr?['Workpaper','Evidence','Testing Results','Reviewer Changes','Conclusion']:['Workpaper','Evidence','Testing Results','Conclusion'];
   const panes=[WPSEC.map(([a,b])=>`<div style="padding:8px 0;border-top:1px solid var(--line2)"><b>${a}</b><div class="sub">${b}</div></div>`).join(''),EVD.map(e=>fileLine(e[1],e[0]+' · '+e[2],`<button class="btn sm" data-act="toast" data-a="Opening ${e[1]}">Open</button>`)).join(''),table(['Attribute','Samples','Result'],attrs.map(([a])=>tr([a,'25 / 25',bdg('Pass')]))),
    `<div class="alert in">Reviewer Sarah Jenkins updated the conclusion narrative and confirmed sample SMP-004 re-requested evidence was received.</div>`,`<p class="sub">Based on automated evaluation of 25 randomly sampled Purchase Orders, the control is operating effectively.</p>`];
   const pane=appr?panes[t]:[panes[0],panes[1],panes[2],panes[4]][t];
-  return pageTop(appr?'Executive Approval Console':'Review Console','',`<button class="btn" data-go="oe-review">← Back to queue</button>`)+
+  return pageTop('Review Console',appr?'Business Owner view':'Reviewer view',`<button class="btn" data-go="oe-review">← Back to queue</button>`)+
   `<div class="card"><h3>Control Program Information Details</h3><div class="kv"><div><span>Testing Activity</span><b>${r[0]}</b></div><div><span>Control ID</span><b>${r[1]}</b></div><div><span>Description</span><b>${r[2]}</b></div><div><span>Tester</span><b>${r[3]}</b></div><div><span>Testing Status</span>${bdg(r[4])}</div><div><span>Review Status</span>${bdg((appr?S.ap.decided:S.rv.decided)[i]||r[5])}</div></div></div>
   <div class="card"><h3>Associated Controls</h3>${chips(['Procure to Pay','Procurement','Purchase Orders','PO Approval'])}<div class="mt">${table(['Control ID','Control Description','Process Taxonomy Path','Testing Status','Action'],ASSOC.map(a=>tr([`<b>${a[0]}</b>`,a[1],a[2],bdg(a[3][0]+a[3].slice(1).toLowerCase()),`<button class="lnk" data-act="openWs" data-a="CTL-P2P-001|AGENTIC">Open</button>`])))}</div></div>
   <div class="grid mt" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)"><div class="card" style="margin:0">${tabs(T,t,'rvTab')}<div class="mt">${pane}</div></div>
-  <div class="card" style="margin:0"><h3>${appr?'Approver':'Reviewer'} Decision</h3>${bdg('Overall Testing Status: PASS','ok')}<div class="mt"><label class="sub" style="font-weight:600">${appr?'Approver':'Reviewer'} Remarks (Required for sending back)</label><textarea class="inp mt8" id="remarks" placeholder="Remarks for final audit sign-off..."></textarea></div>
+  <div class="card" style="margin:0"><h3>${appr?'Business Owner':'Reviewer'} Decision</h3>${bdg('Overall Testing Status: PASS','ok')}<div class="mt"><label class="sub" style="font-weight:600">${appr?'Business Owner':'Reviewer'} Remarks (Required for sending back)</label><textarea class="inp mt8" id="remarks" placeholder="Remarks for final audit sign-off..."></textarea></div>
   <div class="alert in mt"><div><b>Control Sign-off Readiness Statement:</b><br>The control testing procedure has been completed and verified by human manager. AI findings show zero gaps. Confidence parameters scoring 92%.</div></div>
-  <div class="grid mt"><button class="btn p" data-act="decide" data-a="ok">${appr?'Approve & Complete':'Review & Complete'}</button><button class="btn r" data-act="decide" data-a="back">${appr?'Send Back to Reviewer':'Send Back to Tester'}</button></div></div></div>`;
+  <div class="grid mt"><button class="btn p" data-act="decide" data-a="ok">${appr?'Sign off & Complete':'Review & Complete'}</button><button class="btn r" data-act="decide" data-a="back">${appr?'Send Back to Reviewer':'Send Back to Tester'}</button></div></div></div>`;
 };
 
 /* ---------- OE remediation ---------- */
@@ -802,20 +776,6 @@ SCREENS['oe-report']=()=>{
 /* ================= MODULE 2 · DESIGN EFFECTIVENESS ================= */
 const deFoot=id=>`<div class="sub mt24" style="display:flex;justify-content:space-between"><span>Client scope: Manufacturing · FY2026 · All times UTC</span><span>Module 2 · ${id}</span></div>`;
 const deCtrl=()=>ctrlHead('CTRL-001 · PO approval','Validation of PO approval limits prior to disbursement.','Automated · Daily · Key control · Procure to Pay › Procurement › Purchase Orders › PO Approval',`<span class="modpill">Assessment: DEA-2026-014</span>`);
-
-SCREENS['de-dash']=()=>pageTop('Dashboard','Module 2 · Design Effectiveness')+
- `<div class="fbox" style="grid-template-columns:repeat(4,minmax(0,1fr))">${['Entity','Control Type','Assessment status','Reviewer','Control Owner','Scope','Process','Frequency','Remediation status'].map(f=>sel(f,['All'])).join('')}${sel('',['Date range: Oct 1 – Oct 31'])}</div>
- <div class="gh">Design Testing Overview</div><div class="grid g4">${kpi('Ready to analyze','940')}${kpi('Not started','470')}${kpi('Completed','842')}${kpi('In-progress','470')}</div>
- <div class="gh">Walkthrough status</div><div class="grid g3">${kpi('Not started','940')}${kpi('In-progress','470')}${kpi('Completed','842')}</div>
- <div class="grid g2 mt24">
- <div class="card"><h3 style="color:var(--g2)">Control By Program</h3>${brow('US SOX','842',84)}${brow('ICFR','728',68,'#ED8B00')}${brow('IFC','685',64,'#EFAD44')}${brow('Others','650',60,'#E7D668')}</div>
- <div class="card"><h3 style="color:var(--g2)">Test Status Overview (Agentic+Manual)</h3>${brow('Completed','842',75)}${brow('Review Pending','470',38,'#ED8B00')}${brow('Testing Pending','28',15,'#EF8A11')}${brow('Re-test Required','15',8,'#DA291C')}</div>
- <div class="card"><h3 style="color:var(--g2)">Walkthrough Not Started – Reason Breakdown</h3>${brow('Documentation pending','842',80)}${brow('Stakeholder unavailable','728',70,'#ED8B00')}${brow('Access dependency','685',65,'#EFAD44')}${brow('Scope clarification required','650',62,'#E7D668')}</div>
- <div class="card"><h3 style="color:var(--g2)">Walkthrough In Progress – Reason Breakdown</h3>${brow('Meeting Conducted','842',80)}${brow('Documentation under review','470',45,'#ED8B00')}${brow('Evidence collection ongoing','28',12,'#EFAD44')}${brow('Walkthrough documentation being finalized','28',12,'#EFAD44')}${brow('Clarifications pending','15',7,'#DA291C')}</div>
- <div class="card"><h3 style="color:var(--g2)">Design Testing Aging Distribution</h3><div class="vbars">${[[420,'#046A38','0–3 Days'],[280,'#86BC25','4–7 Days'],[145,'#ED8B00','8–15 Days'],[86,'#EF8A11','16–30 Days'],[12,'#DA291C','>30 Days']].map(([v,c,l])=>`<div><b>${v}</b><i style="height:${v/420*100}px;background:${c}"></i>${l}</div>`).join('')}</div></div>
- <div class="card"><h3 style="color:var(--g2)">Pass / Fail / Improvement opportunity</h3>${donut([[410,'#86BC25'],[35,'#ED8B00'],[25,'#97999B']],'410 / 35 / 25','outcomes')}<div class="leg"><span><i style="background:#86BC25"></i>Pass<b>410</b></span><span><i style="background:#ED8B00"></i>Fail<b>35</b></span><span><i style="background:#97999B"></i>Improvement<b>25</b></span></div></div>
- <div class="card"><h3 style="color:var(--g2)">Assessment status</h3><div class="sub" style="margin:-8px 0 10px">Current assessment runs by Review state.</div>${brow('Reviewed','2',66)}${brow('Draft','1',33,'#ED8B00')}</div>
- <div class="card"><h3 style="color:var(--g2)">Remediation status</h3><div class="sub" style="margin:-8px 0 10px">Open and closed remediation items by status.</div>${brow('Open','1',33,'#ED8B00')}${brow('Overdue','1',33,'#DA291C')}${brow('Closed','1',33)}</div></div>`;
 
 SCREENS['de-exec']=()=>{
  const prog=[['US SOX',96,91,89,92],['ICFR',94,88,85,89],['RCSA',90,84,79,84],['SOC',92,90,87,90]];
@@ -1072,16 +1032,14 @@ const SCREENMAP=[
  ]],
  ['Module 1 · Operating Effectiveness',[
   ['OE — Executive Dashboard','Executive dashboard','oe-exec'],
-  ['main-dashboard','Executive Reports & Analytics','oe-dash'],
-  ['Log In Page (setup)','Industry & control program selection','oe-setup'],
-  ['industry-and-testing-program','Download template','oe-setup-download'],
+  ['industry-and-testing-program','Industry & testing · download template','oe-setup'],
   ['industry-and-testing-program','Upload updated template','oe-setup-upload',()=>{S.setup.upload=0}],
   ['industry-and-testing-program','Upload · field configuration','oe-setup-upload',()=>{S.setup.upload=100}],
   ['industry-and-testing-program','Validation summary','oe-setup-validate',()=>{S.setup.valTab=0}],
   ['industry-and-testing-program','RCM validation · testable / non-testable','oe-setup-validate',()=>{S.setup.valTab=1}],
   ['industry-and-testing-program','Non-testable control reasons','oe-setup-validate',()=>{S.setup.valTab=2}],
   ['ValidationDetails','RCM validation details (modal)','oe-setup-validate',()=>{S.setup.valTab=1;S.pendingModal='val'}],
-  ['industry-and-testing-program','Custom connectors / alternative import','oe-setup-download'],
+  ['industry-and-testing-program','Custom connectors / alternative import','oe-setup'],
   ['connector-select-platform','Connect control data source','oe-setup-connector'],
   ['connector-api-config','Configure connector','oe-setup-connector-config',()=>{S.conn.tested=true}],
   ['connector-created','Connector created','oe-setup-connector-created'],
@@ -1111,9 +1069,8 @@ const SCREENMAP=[
   ['conclusion-workpaper','Manual · conclusion & workpaper files','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-002',mode:'manual',tab:4}}],
   ['review','Review console · reviewer','oe-review',()=>{S.rv.role='Reviewer'}],
   ['review','Review console · business owner','oe-review',()=>{S.rv.role='Business Owner'}],
-  ['review','Review detail & reviewer decision','oe-review-detail',()=>{S.rv.role='Reviewer';S.rv.sel=0;S.rv.tab=0}],
-  ['approval','Executive approval console','oe-review',()=>{S.rv.role='Approver'}],
-  ['approval','Approval detail & approver decision','oe-review-detail',()=>{S.rv.role='Approver';S.rv.sel=0;S.rv.tab=0}],
+  ['review','Review detail · reviewer decision','oe-review-detail',()=>{S.rv.role='Reviewer';S.rv.sel=0;S.rv.tab=0}],
+  ['review','Review detail · business owner sign-off','oe-review-detail',()=>{S.rv.role='Business Owner';S.rv.sel=0;S.rv.tab=0}],
   ['OE — Remediation Tracker','Remediation tracker','oe-rem'],
   ['OE — Observation Response','Observation response','oe-rem-response'],
   ['OE — Action Plan & Timeline','Action plan & timeline','oe-rem-plan'],
@@ -1124,7 +1081,6 @@ const SCREENMAP=[
   ['Notify','Notifications','oe-notif'],
  ]],
  ['Module 2 · Design Effectiveness',[
-  ['M2-01 — Dashboard','Dashboard','de-dash'],
   ['DE — Executive Dashboard','Executive dashboard','de-exec'],
   ['M2-02 — Analyze & Control Master','Analyze · choose start','de-analyze'],
   ['M2-19 — Upload RCM','Upload RCM','de-analyze-upload',()=>{S.de.step=0;S.setup.upload=0}],
@@ -1248,8 +1204,8 @@ const A={
  ask(q){S.chat.push({t:q});S.chat.push({ai:1,t:copilotReply(q)});render()}, saveDrawer(a){S.modal=null;S.drawer=null;toast(a)},
  pickInd(a){S.setup.industry=a;render()}, pickProg(a){S.setup.progs.has(a)?S.setup.progs.delete(a):S.setup.progs.add(a);render()},
  togglePick(a,el){el.classList.toggle('on')},
- confirmSetup(){toast('Configuration confirmed · '+S.setup.industry);routeTo('oe-setup-download')},
- setupStep(a){routeTo(['oe-setup-download','oe-setup-upload','oe-setup-validate'][a])},
+ 
+ setupStep(a){routeTo(['oe-setup','oe-setup-upload','oe-setup-validate'][a])},
  upload(){S.setup.upload=1;render()}, cancelUpload(){S.setup.upload=0;render()},
  validateRCM(){toast('Validation complete · 242 of 250 controls passed');S.setup.valTab=0;routeTo('oe-setup-validate')},
  valTab(a){S.setup.valTab=+a;render()}, valDetails(){S.modal='val';render()},
@@ -1275,10 +1231,10 @@ const A={
  rerunAgents(){S.agent.p=0;render()},
  sendReview(){S.tstat[S.ws.id]='Under Review';toast(S.ws.id+' sent to reviewer Sarah Jenkins');S.rv.role='Reviewer';routeTo('oe-review')},
  rvRole(a){S.rv.role=a;render()}, openReview(a){S.rv.sel=+a;S.rv.tab=0;routeTo('oe-review-detail')}, rvTab(a){S.rv.tab=+a;render()},
- decide(a){const rm=(document.getElementById('remarks')||{}).value||'';const appr=S.rv.role==='Approver';
+ decide(a){const rm=(document.getElementById('remarks')||{}).value||'';const appr=S.rv.role==='Business Owner';
    if(a==='back'&&!rm.trim()){toast('Remarks are required to send back');document.getElementById('remarks')?.focus();return}
-   (appr?S.ap.decided:S.rv.decided)[S.rv.sel]=a==='ok'?(appr?'Approved':'Reviewed'):'Sent Back';
-   toast(a==='ok'?(appr?'Approved and completed':'Review completed · forwarded to approver'):'Sent back with remarks');routeTo('oe-review')},
+   (appr?S.ap.decided:S.rv.decided)[S.rv.sel]=a==='ok'?(appr?'Signed Off':'Reviewed'):'Sent Back';
+   toast(a==='ok'?(appr?'Signed off by business owner':'Review completed · sent to business owner'):'Sent back with remarks');routeTo('oe-review')},
  remResp(a){S.rem.resp=a;render()}, submitResp(){toast('Response submitted to Sarah Jenkins');routeTo('oe-rem-plan')},
  repStep(a){S.rep.step=+a;render();window.scrollTo(0,0)}, repJob(a){S.rep.job=a;render()}, repFmt(a){S.rep.fmt=a;render()},
  genReport(){S.rep.step=2;toast('Report RPT-OE-2027-001 generated');window.scrollTo(0,0)},
@@ -1347,8 +1303,8 @@ setInterval(()=>{let ch=false;const r=S.route;
   if(r==='oe-setup-connector-running'&&S.conn.run<100){S.conn.run=Math.min(100,S.conn.run+4);ch=true}
   if(ch&&!S.modal&&!S.drawer) render();
 },300);
-window.addEventListener('popstate',()=>{let h='';try{h=location.hash.slice(1)}catch(e){}if(h&&h!==S.route){if(!S.user&&h!=='login')S.user={name:'Emma Vance',ini:'EV',role:'Control Tester',email:'emma.vance@client.com'};S.route=h;S.modal=null;S.drawer=null;S.menu=null;S.enter=true;render()}});
-{let h='';try{h=location.hash.slice(1)}catch(e){}if(h&&h!=='login'&&(SCREENS[h])){S.user={name:'Emma Vance',ini:'EV',role:'Control Tester',email:'emma.vance@client.com'};S.route=h}}
+window.addEventListener('popstate',()=>{let h='';try{h=location.hash.slice(1)}catch(e){}h=ALIAS[h]||h;if(h&&h!==S.route){if(!S.user&&h!=='login')S.user={name:'Emma Vance',ini:'EV',role:'Control Tester',email:'emma.vance@client.com'};S.route=h;S.modal=null;S.drawer=null;S.menu=null;S.enter=true;render()}});
+{let h='';try{h=location.hash.slice(1)}catch(e){}h=ALIAS[h]||h;if(h&&h!=='login'&&(SCREENS[h])){S.user={name:'Emma Vance',ini:'EV',role:'Control Tester',email:'emma.vance@client.com'};S.route=h}}
 render();
 
 </script>

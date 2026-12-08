@@ -57,8 +57,8 @@ const A={
  ask(q){S.chat.push({t:q});S.chat.push({ai:1,t:copilotReply(q)});render()}, saveDrawer(a){S.modal=null;S.drawer=null;toast(a)},
  pickInd(a){S.setup.industry=a;render()}, pickProg(a){S.setup.progs.has(a)?S.setup.progs.delete(a):S.setup.progs.add(a);render()},
  togglePick(a,el){el.classList.toggle('on')},
- confirmSetup(){toast('Configuration confirmed · '+S.setup.industry);routeTo('oe-setup-download')},
- setupStep(a){routeTo(['oe-setup-download','oe-setup-upload','oe-setup-validate'][a])},
+ 
+ setupStep(a){routeTo(['oe-setup','oe-setup-upload','oe-setup-validate'][a])},
  upload(){S.setup.upload=1;render()}, cancelUpload(){S.setup.upload=0;render()},
  validateRCM(){toast('Validation complete · 242 of 250 controls passed');S.setup.valTab=0;routeTo('oe-setup-validate')},
  valTab(a){S.setup.valTab=+a;render()}, valDetails(){S.modal='val';render()},
@@ -84,10 +84,10 @@ const A={
  rerunAgents(){S.agent.p=0;render()},
  sendReview(){S.tstat[S.ws.id]='Under Review';toast(S.ws.id+' sent to reviewer Sarah Jenkins');S.rv.role='Reviewer';routeTo('oe-review')},
  rvRole(a){S.rv.role=a;render()}, openReview(a){S.rv.sel=+a;S.rv.tab=0;routeTo('oe-review-detail')}, rvTab(a){S.rv.tab=+a;render()},
- decide(a){const rm=(document.getElementById('remarks')||{}).value||'';const appr=S.rv.role==='Approver';
+ decide(a){const rm=(document.getElementById('remarks')||{}).value||'';const appr=S.rv.role==='Business Owner';
    if(a==='back'&&!rm.trim()){toast('Remarks are required to send back');document.getElementById('remarks')?.focus();return}
-   (appr?S.ap.decided:S.rv.decided)[S.rv.sel]=a==='ok'?(appr?'Approved':'Reviewed'):'Sent Back';
-   toast(a==='ok'?(appr?'Approved and completed':'Review completed · forwarded to approver'):'Sent back with remarks');routeTo('oe-review')},
+   (appr?S.ap.decided:S.rv.decided)[S.rv.sel]=a==='ok'?(appr?'Signed Off':'Reviewed'):'Sent Back';
+   toast(a==='ok'?(appr?'Signed off by business owner':'Review completed · sent to business owner'):'Sent back with remarks');routeTo('oe-review')},
  remResp(a){S.rem.resp=a;render()}, submitResp(){toast('Response submitted to Sarah Jenkins');routeTo('oe-rem-plan')},
  repStep(a){S.rep.step=+a;render();window.scrollTo(0,0)}, repJob(a){S.rep.job=a;render()}, repFmt(a){S.rep.fmt=a;render()},
  genReport(){S.rep.step=2;toast('Report RPT-OE-2027-001 generated');window.scrollTo(0,0)},
@@ -156,6 +156,6 @@ setInterval(()=>{let ch=false;const r=S.route;
   if(r==='oe-setup-connector-running'&&S.conn.run<100){S.conn.run=Math.min(100,S.conn.run+4);ch=true}
   if(ch&&!S.modal&&!S.drawer) render();
 },300);
-window.addEventListener('popstate',()=>{let h='';try{h=location.hash.slice(1)}catch(e){}if(h&&h!==S.route){if(!S.user&&h!=='login')S.user={name:'Emma Vance',ini:'EV',role:'Control Tester',email:'emma.vance@client.com'};S.route=h;S.modal=null;S.drawer=null;S.menu=null;S.enter=true;render()}});
-{let h='';try{h=location.hash.slice(1)}catch(e){}if(h&&h!=='login'&&(SCREENS[h])){S.user={name:'Emma Vance',ini:'EV',role:'Control Tester',email:'emma.vance@client.com'};S.route=h}}
+window.addEventListener('popstate',()=>{let h='';try{h=location.hash.slice(1)}catch(e){}h=ALIAS[h]||h;if(h&&h!==S.route){if(!S.user&&h!=='login')S.user={name:'Emma Vance',ini:'EV',role:'Control Tester',email:'emma.vance@client.com'};S.route=h;S.modal=null;S.drawer=null;S.menu=null;S.enter=true;render()}});
+{let h='';try{h=location.hash.slice(1)}catch(e){}h=ALIAS[h]||h;if(h&&h!=='login'&&(SCREENS[h])){S.user={name:'Emma Vance',ini:'EV',role:'Control Tester',email:'emma.vance@client.com'};S.route=h}}
 render();

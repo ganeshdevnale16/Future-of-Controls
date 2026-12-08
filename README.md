@@ -12,14 +12,14 @@ A front-end demo of the **Future of Controls** platform, built screen-for-screen
 
 Sign in with the pre-filled demo credentials, then choose a workspace.
 
-**Screen map** (`#map`, also on the module launcher and in the account menu) lists all 110 wireframe screens and states, with their Figma frame names, and opens any of them directly. Every screen is also reachable by normal in-app navigation.
+**Screen map** (`#map`, also on the module launcher and in the account menu) lists all 106 wireframe screens and states, with their Figma frame names, and opens any of them directly. Every screen is also reachable by normal in-app navigation.
 
 ## What's inside
 
 | Workspace | Screens |
 |---|---|
-| Operating Effectiveness (Module 1) | Executive dashboard, dashboard, industry & testing program setup (template download, RCM upload, field mapping, validation, connectors, custom RCM), Control Master (mode filter, column picker, edit, versions), testing jobs, agentic & manual testing workspace with live AI agent orchestration, review & approval consoles, remediation tracker, observation response, action plan, OE report generator, audit trail, notifications |
-| Design Effectiveness (Module 2) | Dashboard, executive dashboard, analyze (upload or create RCM with validation pipeline), control detail & RCM version history, batch evidence, assessment configuration, run status, design workpaper, gaps & opportunities, review, report & export, remediation (response, plan, approval), notifications & escalations, audit trail |
+| Operating Effectiveness (Module 1) | Executive dashboard, industry & testing setup (template download, RCM upload, field mapping, validation, connectors, custom RCM), Control Master (mode filter, column picker, edit, versions), testing jobs, agentic & manual testing workspace with live AI agent orchestration, review console (reviewer and business owner), remediation tracker, observation response, action plan, OE report generator, audit trail, notifications |
+| Design Effectiveness (Module 2) | Executive dashboard, analyze (upload or create RCM with validation pipeline), control detail & RCM version history, batch evidence, assessment configuration, run status, design workpaper, gaps & opportunities, review, report & export, remediation (response, plan, approval), notifications & escalations, audit trail |
 | Deloitte Administration | Admin dashboard, client registry, 9-step onboarding wizard with activation, client profile & customization, module entitlements, user & role management, industry / testing program / RCM template masters, limits & quotas, integrations, audit log, notifications |
 
 ## Design system

@@ -3,20 +3,6 @@
 const deFoot=id=>`<div class="sub mt24" style="display:flex;justify-content:space-between"><span>Client scope: Manufacturing · FY2026 · All times UTC</span><span>Module 2 · ${id}</span></div>`;
 const deCtrl=()=>ctrlHead('CTRL-001 · PO approval','Validation of PO approval limits prior to disbursement.','Automated · Daily · Key control · Procure to Pay › Procurement › Purchase Orders › PO Approval',`<span class="modpill">Assessment: DEA-2026-014</span>`);
 
-SCREENS['de-dash']=()=>pageTop('Dashboard','Module 2 · Design Effectiveness')+
- `<div class="fbox" style="grid-template-columns:repeat(4,minmax(0,1fr))">${['Entity','Control Type','Assessment status','Reviewer','Control Owner','Scope','Process','Frequency','Remediation status'].map(f=>sel(f,['All'])).join('')}${sel('',['Date range: Oct 1 – Oct 31'])}</div>
- <div class="gh">Design Testing Overview</div><div class="grid g4">${kpi('Ready to analyze','940')}${kpi('Not started','470')}${kpi('Completed','842')}${kpi('In-progress','470')}</div>
- <div class="gh">Walkthrough status</div><div class="grid g3">${kpi('Not started','940')}${kpi('In-progress','470')}${kpi('Completed','842')}</div>
- <div class="grid g2 mt24">
- <div class="card"><h3 style="color:var(--g2)">Control By Program</h3>${brow('US SOX','842',84)}${brow('ICFR','728',68,'#ED8B00')}${brow('IFC','685',64,'#EFAD44')}${brow('Others','650',60,'#E7D668')}</div>
- <div class="card"><h3 style="color:var(--g2)">Test Status Overview (Agentic+Manual)</h3>${brow('Completed','842',75)}${brow('Review Pending','470',38,'#ED8B00')}${brow('Testing Pending','28',15,'#EF8A11')}${brow('Re-test Required','15',8,'#DA291C')}</div>
- <div class="card"><h3 style="color:var(--g2)">Walkthrough Not Started – Reason Breakdown</h3>${brow('Documentation pending','842',80)}${brow('Stakeholder unavailable','728',70,'#ED8B00')}${brow('Access dependency','685',65,'#EFAD44')}${brow('Scope clarification required','650',62,'#E7D668')}</div>
- <div class="card"><h3 style="color:var(--g2)">Walkthrough In Progress – Reason Breakdown</h3>${brow('Meeting Conducted','842',80)}${brow('Documentation under review','470',45,'#ED8B00')}${brow('Evidence collection ongoing','28',12,'#EFAD44')}${brow('Walkthrough documentation being finalized','28',12,'#EFAD44')}${brow('Clarifications pending','15',7,'#DA291C')}</div>
- <div class="card"><h3 style="color:var(--g2)">Design Testing Aging Distribution</h3><div class="vbars">${[[420,'#046A38','0–3 Days'],[280,'#86BC25','4–7 Days'],[145,'#ED8B00','8–15 Days'],[86,'#EF8A11','16–30 Days'],[12,'#DA291C','>30 Days']].map(([v,c,l])=>`<div><b>${v}</b><i style="height:${v/420*100}px;background:${c}"></i>${l}</div>`).join('')}</div></div>
- <div class="card"><h3 style="color:var(--g2)">Pass / Fail / Improvement opportunity</h3>${donut([[410,'#86BC25'],[35,'#ED8B00'],[25,'#97999B']],'410 / 35 / 25','outcomes')}<div class="leg"><span><i style="background:#86BC25"></i>Pass<b>410</b></span><span><i style="background:#ED8B00"></i>Fail<b>35</b></span><span><i style="background:#97999B"></i>Improvement<b>25</b></span></div></div>
- <div class="card"><h3 style="color:var(--g2)">Assessment status</h3><div class="sub" style="margin:-8px 0 10px">Current assessment runs by Review state.</div>${brow('Reviewed','2',66)}${brow('Draft','1',33,'#ED8B00')}</div>
- <div class="card"><h3 style="color:var(--g2)">Remediation status</h3><div class="sub" style="margin:-8px 0 10px">Open and closed remediation items by status.</div>${brow('Open','1',33,'#ED8B00')}${brow('Overdue','1',33,'#DA291C')}${brow('Closed','1',33)}</div></div>`;
-
 SCREENS['de-exec']=()=>{
  const prog=[['US SOX',96,91,89,92],['ICFR',94,88,85,89],['RCSA',90,84,79,84],['SOC',92,90,87,90]];
  const cat=[['Risk Coverage',96],['Control Design Quality',91],['Control Precision',87],['Control Ownership',94],['Evidence Availability',89],['Regulatory Compliance',92],['Testing Strategy Alignment',83],['Population Readiness',79]];

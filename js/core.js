@@ -16,7 +16,8 @@ const S={
 };
 let toastT;
 function toast(t){S.toast=t;clearTimeout(toastT);render();toastT=setTimeout(()=>{S.toast=null;render()},2600)}
-function go(r){S.route=r;S.modal=null;S.drawer=null;S.menu=null;S.enter=true;try{if(location.hash!=='#'+r)history.pushState(null,'','#'+r)}catch(e){}render();try{window.scrollTo(0,0)}catch(e){}}
+const ALIAS={'oe-dash':'oe-exec','de-dash':'de-exec','oe-setup-download':'oe-setup'};
+function go(r){r=ALIAS[r]||r;S.route=r;S.modal=null;S.drawer=null;S.menu=null;S.enter=true;try{if(location.hash!=='#'+r)history.pushState(null,'','#'+r)}catch(e){}render();try{window.scrollTo(0,0)}catch(e){}}
 
 /* ---------- icons ---------- */
 const P={
@@ -61,7 +62,7 @@ const CHIPOPTS={'Procure to Pay':['Order to Cash','Record to Report','Hire to Re
 const chips=a=>`<div class="row" style="gap:8px">${a.map(x=>`<label class="chip"><select data-chip="${esc(x)}" aria-label="${esc(x)}"><option>${x}</option><option>All</option>${(CHIPOPTS[x]||['Option A','Option B']).map(o=>`<option>${o}</option>`).join('')}</select></label>`).join('')}</div>`;
 const bdgMap={pass:'ok',completed:'ok',complete:'ok',active:'ok',connected:'ok',success:'ok',received:'ok',processed:'ok',reviewed:'ok',approved:'ok','deloitte approved':'ok',passed:'ok',effective:'ok',latest:'ok',readable:'ok',ready:'ok',closed:'ok',ok:'ok',enabled:'ok',accepted:'ok','on track':'ok',
  'in progress':'in','in review':'in','under review':'in',running:'in',processing:'in',delivered:'in',scheduled:'in',invite:'in',onboarding:'in','pending closure':'in',
- pending:'wn','pending review':'wn','pending approval':'wn','evidence pending':'wn',warning:'wn',retrying:'wn','completed with warnings':'wn',warnings:'wn',draft:'wn',modified:'wn',override:'wn',returned:'wn','sent back':'wn','not started':'nt',archived:'nt',retired:'nt',locked:'nt',disabled:'nt','not configured':'nt','not applicable':'nt',deactivated:'nt',
+ pending:'wn','pending review':'wn','pending approval':'wn','pending sign-off':'wn','signed off':'ok','evidence pending':'wn',warning:'wn',retrying:'wn','completed with warnings':'wn',warnings:'wn',draft:'wn',modified:'wn',override:'wn',returned:'wn','sent back':'wn','not started':'nt',archived:'nt',retired:'nt',locked:'nt',disabled:'nt','not configured':'nt','not applicable':'nt',deactivated:'nt',
  fail:'er',failed:'er',exception:'er',offline:'er',suspended:'er',overdue:'er',overlimit:'er',block:'er',ineffective:'er',high:'er','not effective':'er',critical:'er',unreadable:'er',escalated:'er','gap identified':'wn',medium:'wn',low:'ok',satisfactory:'ok','remediation required':'er'};
 const bdg=(t,k)=>`<span class="bdg ${k||bdgMap[String(t).toLowerCase()]||'nt'}">${esc(t)}</span>`;
 function table(cols,rows,opt={}){
