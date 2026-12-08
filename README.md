@@ -4,6 +4,8 @@ A front-end demo of the **Future of Controls** platform, built screen-for-screen
 
 ## Run it
 
+- **Live:** https://ganeshdevnale16.github.io/future-of-controls/ (deployed by GitHub Actions on every push to `main`; the single-file build is at `/dist/future-of-controls.html`).
+
 - **Quickest:** open `dist/future-of-controls.html` in any browser. It is a single self-contained file (CSS, JavaScript and fonts inlined) and works offline.
 - **From source:** open `index.html`, or serve the folder (`npx serve .` or `python3 -m http.server`) and browse to it.
 - **Rebuild the single file** after editing the source: `node build.js` (no dependencies needed).
