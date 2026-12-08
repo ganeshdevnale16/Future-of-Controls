@@ -12,8 +12,6 @@ A front-end demo of the **Future of Controls** platform, built screen-for-screen
 
 Sign in with the pre-filled demo credentials, then choose a workspace.
 
-**Screen map** (`#map`, also on the module launcher and in the account menu) lists all 106 wireframe screens and states, with their Figma frame names, and opens any of them directly. Every screen is also reachable by normal in-app navigation.
-
 ## What's inside
 
 | Workspace | Screens |
@@ -26,7 +24,7 @@ Sign in with the pre-filled demo credentials, then choose a workspace.
 
 - **Fonts:** Geist (UI) and Inter (sign-in), self-hosted in `fonts/` under the SIL Open Font License (see the licence files there).
 - **Tokens** (from Figma): brand green `#86BC25`, dark green `#046A38`, grey ink `#53565A`, muted `#97999B`, borders `#D0D0CE`, amber `#ED8B00`, red `#DA291C`. 8px radius on cards and inputs, 40px filters, 260px sidebar, 1180px workspace.
-- **Themes:** choose from the palette button in the top bar. *Wireframe* (default, matches Figma), *Deloitte Black* and *Midnight* (dark). The choice is remembered in the browser.
+- **Themes:** choose from the account (user) menu in the header. *Wireframe* (default, matches Figma), *Deloitte Black* and *Midnight* (dark). The choice is remembered in the browser.
 
 ## Project layout
 
@@ -39,7 +37,6 @@ js/oe.js            Module 1: dashboards, setup, control master, audit, notifica
 js/oe-testing.js    Module 1: testing, review & approval, remediation, report
 js/de.js            Module 2: design effectiveness
 js/admin.js         Deloitte administration portal
-js/map.js           screen map: every Figma frame → demo screen and state
 js/app.js           rendering, routing (#hash), actions, simulated progress
 build.js            produces dist/future-of-controls.html
 ```

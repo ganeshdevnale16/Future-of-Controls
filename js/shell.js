@@ -16,23 +16,22 @@ function navHTML(app){
 }
 function layout(app,body){
   const foot=app==='ad'
-   ?`<button class="side-foot" data-act="profile"><span class="av">DA</span><span><b>Deloitte Platform Admin</b><small>Platform Manager</small></span></button>`
+   ?`<div class="side-foot"><span class="av" style="background:#fff;color:var(--g2)">DA</span><span><b>Deloitte Platform Admin</b><small>Platform Manager • <button class="lnk" style="color:inherit;font-size:11px" data-act="logout">Logout</button></small></span></div>`
    :`<button class="side-foot" data-act="copilot" title="Open Control Copilot"><span class="av">AI</span><span><b>Control Copilot</b><small>Enterprise Auditor</small></span></button>`;
-  return `<div class="app"><aside class="side"><div><button class="brand" data-go="home" title="All modules">${logo()}<span class="brand-sub">Future of Controls</span></button>
+  return `<div class="app"><aside class="side"><div><button class="brand" data-go="home" title="All modules">${logo()}<span class="brand-sub">Future of Controls</span>${app==='ad'?'<span class="brand-tag">DELOITTE ADMINISTRATION</span>':''}</button>
   <nav class="nav">${navHTML(app)}</nav></div>${foot}</aside>
   <main class="mainw"><div class="mob-nav">${NAV[app].map(([k,l])=>`<button class="btn sm ${S.route.startsWith(k)?'p':''}" data-go="${k}">${l}</button>`).join('')}</div><div class="page ${S.enter?'enter':''}">${body}</div></main></div>
   ${S.copilot&&app!=='ad'?copilot():''}`;
 }
 function menuHTML(){
-  if(S.menu==='theme') return `<div class="menu" data-stop><div class="ml">Theme</div>${THEMES.map(([k,l,c])=>`<button class="mi ${curTheme()===k?'on':''}" data-act="theme" data-a="${k}"><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${l}</button>`).join('')}</div>`;
-  if(S.menu==='user') return `<div class="menu" data-stop><div class="ml">${S.app==='ad'?'Deloitte Platform Admin':esc(S.user?.name||'')} · ${S.app==='ad'?'Platform Manager':esc(S.user?.role||'')}</div><button class="mi" data-go="home">${ic('home')} All modules</button><button class="mi" data-go="map">${ic('layers')} Screen map</button><button class="mi" data-act="profile">${ic('user')} Profile</button><hr><button class="mi" data-act="logout" style="color:var(--red)">${ic('ext')} Sign out</button></div>`;
+  if(S.menu==='themeX') return `<div class="menu" data-stop><div class="ml">Theme</div>${THEMES.map(([k,l,c])=>`<button class="mi ${curTheme()===k?'on':''}" data-act="theme" data-a="${k}"><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${l}</button>`).join('')}</div>`;
+  if(S.menu==='user') return `<div class="menu" data-stop><div class="ml">${S.app==='ad'?'Deloitte Platform Admin':esc(S.user?.name||'')} · ${S.app==='ad'?'Platform Manager':esc(S.user?.role||'')}</div><button class="mi" data-go="home">${ic('home')} All modules</button><button class="mi" data-act="profile">${ic('user')} Profile</button><hr><div class="ml">Theme</div>${THEMES.map(([k,l,c])=>`<button class="mi ${curTheme()===k?'on':''}" data-act="theme" data-a="${k}"><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${l}</button>`).join('')}<hr><button class="mi" data-act="logout" style="color:var(--red)">${ic('ext')} Sign out</button></div>`;
   return '';
 }
 function pageTop(title,sub='',extra='',crumb=''){
   const bell=S.app==='ad'?'ad-notif':S.app==='de'?'de-notif':'oe-notif';
   return `<div class="top"><div>${crumb?`<div class="crumb">${crumb}</div>`:''}<h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="tools">${extra}
   <button class="ibtn" data-go="${bell}" title="Notifications">${ic('bell')}${S.notif?`<span class="dot">${S.notif}</span>`:''}</button>
-  <div style="position:relative"><button class="ibtn" data-act="menu" data-a="theme" title="Theme">${ic('palette')}</button>${S.menu==='theme'?menuHTML():''}</div>
   <div style="position:relative"><button class="ibtn" data-act="menu" data-a="user" title="Account">${ic('user')}</button>${S.menu==='user'?menuHTML():''}</div></div></div>`;
 }
 const aiPill=()=>`<span class="aipill">${ic('spark',13)} AI Assistant Active</span>`;
@@ -57,8 +56,8 @@ ${field('Email or User ID','emma.vance@client.com',{ph:'name@company.com'})}
 <div style="text-align:center;font-size:11px" class="mut">© Future of Controls · Secure enterprise access · Demo build</div></form></div></div>`;
 
 SCREENS.home=()=>{
-  const t=[['list','Control Rationalization','Analyze RCMs, create controls from SOPs and walkthroughs.','de-analyze'],['compass','Design Effectiveness','Module 2 · assess control design, gaps and remediation.','de-exec'],['gear','Operating Effectiveness','Module 1 · agentic and manual control testing, review and sign-off.','oe-exec'],['chart','Reporting','Generate immutable OE reports from approved jobs.','oe-report'],['users','Admin Management','Deloitte platform administration: clients, modules, limits.','ad-dash'],['layers','Screen Map','Every wireframe screen in one list — open any of them directly.','map']];
-  return `<div class="page ${S.enter?'enter':''}"><div class="launch-top between">${'<div>'+logo()+'<div style="color:#fff;font-weight:700;font-size:15px;margin-top:6px">FUTURE OF CONTROLS</div></div>'}<div class="row" style="color:#fff"><span>${esc(S.user?.name||'')}</span><button class="btn sm" data-act="menu" data-a="theme">Theme</button>${S.menu==='theme'?'<div style="position:relative">'+menuHTML()+'</div>':''}<button class="btn sm" data-act="logout">Sign out</button></div></div>
-  <div style="padding:30px 64px 0"><h1 style="margin:0;font-size:24px">Choose a workspace</h1><p class="sub" style="margin:6px 0 0">Signed in as ${esc(S.user?.email||'')}. Every module runs on illustrative demo data.</p></div>
-  <div class="tiles">${t.map(([i,n,d,r])=>`<button class="tile" data-go="${r}"><span class="ti">${ic(i,22)}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div></div>`;
+  const t=[['list','Control Rationalization','Analyze RCMs, create controls from SOPs and walkthroughs.','de-analyze'],['compass','Design Effectiveness','Module 2 · assess control design, gaps and remediation.','de-exec'],['gear','Operating Effectiveness','Module 1 · agentic and manual control testing, review and sign-off.','oe-exec'],['chart','Reporting','Generate immutable OE reports from approved jobs.','oe-report'],['users','Admin Management','Deloitte platform administration: clients, modules, limits.','ad-dash']];
+  return `<div class="page ${S.enter?'enter':''}"><div class="launch-top between">${'<div>'+logo()+'<div style="color:#fff;font-weight:700;font-size:15px;margin-top:6px">FUTURE OF CONTROLS</div></div>'}</div>
+  
+  <div class="tiles">${t.map(([i,n,d,r])=>`<button class="tile" data-go="${r}"><span class="ti">${ic(i,22)}</span><b>${n.replace(' ','<br>')}</b></button>`).join('')}</div></div>`;
 };

@@ -15,7 +15,7 @@ function drawerHTML(){const d=S.drawer;if(!d) return '';if(d==='user') return us
 function render(){
   const r=S.route;let body;
   try{
-  if(r==='login'||r==='home'||r==='map'){body=(SCREENS[r]||SCREENS.login)();}
+  if(r==='login'||r==='home'){body=(SCREENS[r]||SCREENS.login)();}
   else{S.app=r.startsWith('de-')?'de':r.startsWith('ad-')?'ad':'oe';const f=SCREENS[r]||(()=>pageTop('Not found')+`<div class="empty">This screen is not part of the demo. <button class="lnk" data-go="home">Go home</button></div>`);body=layout(S.app,f());}
   }catch(err){console.error(err);body=`<div class="empty">Something went wrong on this screen. <button class="lnk" data-go="home">Back to modules</button></div>`}
   const fa=document.activeElement,key=fa&&fa.dataset&&fa.dataset.input,pos=key?fa.selectionStart:0;
@@ -44,7 +44,6 @@ const A={
  forgot(){S.modal='forgot';render()}, sso(){login('SSO')}, profile(){S.menu=null;S.modal='profile';render()},
  copilot(){S.copilot=!S.copilot;render()}, close(){S.modal=null;S.drawer=null;render()}, closeov(){A.close()},
  toast(a){toast(a)},
- jump(k){const it=MAPFLAT[+k];if(!it)return;if(it[2]==='login'){A.logout();return}S.pendingModal=null;S.pendingDrawer=null;it[3]&&it[3]();S.q='';const m=S.pendingModal,d=S.pendingDrawer;S.pendingModal=S.pendingDrawer=null;go(it[2]);if(m||d){S.modal=m||null;S.drawer=d||null;render()}},
  login(){const em=root.querySelector('.lform input');login('',em&&em.value)},
  info(a){S.modal='info:'+a;render()},
  chatSend(){const i=root.querySelector('.cpanel input');const q=i&&i.value.trim();if(!q){i&&i.focus();return}A.ask(q);setTimeout(()=>root.querySelector('.cpanel input')?.focus(),0)},

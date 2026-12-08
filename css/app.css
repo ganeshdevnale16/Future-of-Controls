@@ -282,3 +282,13 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}
 .chip select{appearance:none;-webkit-appearance:none;border:0;background:none;color:inherit;font:inherit;cursor:pointer;outline:none;padding:0;max-width:170px}
 .chip select option{color:var(--ink);background:var(--card)}
 .stp[disabled]{opacity:1}
+/* --- wireframe alignment: full-width header, flat stepper, tags, note row, admin tag --- */
+.top{margin:-24px -24px 24px;padding:20px 24px;background:var(--bg)}
+.stepper.flat{background:var(--soft);border-color:transparent}
+.tag{display:inline-flex;align-items:center;height:20px;padding:0 8px;border:1px solid var(--g);color:var(--g2);background:var(--gl);border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.3px}
+.note{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:6px;padding:12px 14px;color:var(--ink2);font-size:12.5px}
+.note i{width:12px;height:12px;border-radius:50%;background:var(--g);flex:none}
+.brand-tag{display:inline-block;align-self:flex-start;margin-top:2px;background:rgba(0,0,0,.18);color:#fff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:3px;letter-spacing:.3px}
+.tile{min-height:190px;justify-content:flex-start}
+.tile b{font-size:16px}
+@media(max-width:760px){.top{margin:-16px -16px 16px;padding:14px 16px}}

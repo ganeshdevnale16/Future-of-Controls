@@ -289,6 +289,16 @@ table.t{width:100%;border-collapse:collapse;font-size:13px}
 .chip select{appearance:none;-webkit-appearance:none;border:0;background:none;color:inherit;font:inherit;cursor:pointer;outline:none;padding:0;max-width:170px}
 .chip select option{color:var(--ink);background:var(--card)}
 .stp[disabled]{opacity:1}
+/* --- wireframe alignment: full-width header, flat stepper, tags, note row, admin tag --- */
+.top{margin:-24px -24px 24px;padding:20px 24px;background:var(--bg)}
+.stepper.flat{background:var(--soft);border-color:transparent}
+.tag{display:inline-flex;align-items:center;height:20px;padding:0 8px;border:1px solid var(--g);color:var(--g2);background:var(--gl);border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.3px}
+.note{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:6px;padding:12px 14px;color:var(--ink2);font-size:12.5px}
+.note i{width:12px;height:12px;border-radius:50%;background:var(--g);flex:none}
+.brand-tag{display:inline-block;align-self:flex-start;margin-top:2px;background:rgba(0,0,0,.18);color:#fff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:3px;letter-spacing:.3px}
+.tile{min-height:190px;justify-content:flex-start}
+.tile b{font-size:16px}
+@media(max-width:760px){.top{margin:-16px -16px 16px;padding:14px 16px}}
 
 </style>
 <script>try{var t=localStorage.getItem('foc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -372,8 +382,8 @@ function donut(parts,center,sub,size=170){
   const r=size/2-16,C=2*Math.PI*r;let off=0;const tot=parts.reduce((a,p)=>a+p[0],0);
   return `<svg class="donut" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><g transform="rotate(-90 ${size/2} ${size/2})">${parts.map(([v,c])=>{const L=v/tot*C;const s=`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${c}" stroke-width="22" stroke-dasharray="${L} ${C-L}" stroke-dashoffset="${-off}"/>`;off+=L;return s}).join('')}</g><text class="s" x="50%" y="46%" text-anchor="middle" font-size="11">${sub}</text><text class="c" x="50%" y="58%" text-anchor="middle" font-size="18" font-weight="700">${center}</text></svg>`;
 }
-function stepper(steps,cur,act){
-  return `<div class="stepper">${steps.map((s,i)=>`${i?`<div class="sline ${i<=cur?'done':''}"></div>`:''}<button ${act?'':'disabled style="cursor:default;color:inherit"'} class="stp ${i<cur?'done':i===cur?'cur':''}" ${act?`data-act="${act}" data-a="${i}"`:''}><span class="c">${i<cur?'✓':i+1}</span>${s}</button>`).join('')}</div>`;
+function stepper(steps,cur,act,cls=''){
+  return `<div class="stepper ${cls}">${steps.map((s,i)=>`${i?`<div class="sline ${i<=cur?'done':''}"></div>`:''}<button ${act?'':'disabled style="cursor:default;color:inherit"'} class="stp ${i<cur?'done':i===cur?'cur':''}" ${act?`data-act="${act}" data-a="${i}"`:''}><span class="c">${i<cur?'✓':i+1}</span>${s}</button>`).join('')}</div>`;
 }
 const tabs=(t,cur,act)=>`<div class="tabs">${t.map((x,i)=>`<button class="${i===cur?'on':''}" data-act="${act}" data-a="${i}">${x}</button>`).join('')}</div>`;
 const utabs=(t,cur,act)=>`<div class="utabs">${t.map((x,i)=>`<button class="${(typeof cur==='number'?i===cur:x===cur)?'on':''}" data-act="${act}" data-a="${typeof cur==='number'?i:esc(x)}">${x}</button>`).join('')}</div>`;
@@ -402,23 +412,22 @@ function navHTML(app){
 }
 function layout(app,body){
   const foot=app==='ad'
-   ?`<button class="side-foot" data-act="profile"><span class="av">DA</span><span><b>Deloitte Platform Admin</b><small>Platform Manager</small></span></button>`
+   ?`<div class="side-foot"><span class="av" style="background:#fff;color:var(--g2)">DA</span><span><b>Deloitte Platform Admin</b><small>Platform Manager • <button class="lnk" style="color:inherit;font-size:11px" data-act="logout">Logout</button></small></span></div>`
    :`<button class="side-foot" data-act="copilot" title="Open Control Copilot"><span class="av">AI</span><span><b>Control Copilot</b><small>Enterprise Auditor</small></span></button>`;
-  return `<div class="app"><aside class="side"><div><button class="brand" data-go="home" title="All modules">${logo()}<span class="brand-sub">Future of Controls</span></button>
+  return `<div class="app"><aside class="side"><div><button class="brand" data-go="home" title="All modules">${logo()}<span class="brand-sub">Future of Controls</span>${app==='ad'?'<span class="brand-tag">DELOITTE ADMINISTRATION</span>':''}</button>
   <nav class="nav">${navHTML(app)}</nav></div>${foot}</aside>
   <main class="mainw"><div class="mob-nav">${NAV[app].map(([k,l])=>`<button class="btn sm ${S.route.startsWith(k)?'p':''}" data-go="${k}">${l}</button>`).join('')}</div><div class="page ${S.enter?'enter':''}">${body}</div></main></div>
   ${S.copilot&&app!=='ad'?copilot():''}`;
 }
 function menuHTML(){
-  if(S.menu==='theme') return `<div class="menu" data-stop><div class="ml">Theme</div>${THEMES.map(([k,l,c])=>`<button class="mi ${curTheme()===k?'on':''}" data-act="theme" data-a="${k}"><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${l}</button>`).join('')}</div>`;
-  if(S.menu==='user') return `<div class="menu" data-stop><div class="ml">${S.app==='ad'?'Deloitte Platform Admin':esc(S.user?.name||'')} · ${S.app==='ad'?'Platform Manager':esc(S.user?.role||'')}</div><button class="mi" data-go="home">${ic('home')} All modules</button><button class="mi" data-go="map">${ic('layers')} Screen map</button><button class="mi" data-act="profile">${ic('user')} Profile</button><hr><button class="mi" data-act="logout" style="color:var(--red)">${ic('ext')} Sign out</button></div>`;
+  if(S.menu==='themeX') return `<div class="menu" data-stop><div class="ml">Theme</div>${THEMES.map(([k,l,c])=>`<button class="mi ${curTheme()===k?'on':''}" data-act="theme" data-a="${k}"><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${l}</button>`).join('')}</div>`;
+  if(S.menu==='user') return `<div class="menu" data-stop><div class="ml">${S.app==='ad'?'Deloitte Platform Admin':esc(S.user?.name||'')} · ${S.app==='ad'?'Platform Manager':esc(S.user?.role||'')}</div><button class="mi" data-go="home">${ic('home')} All modules</button><button class="mi" data-act="profile">${ic('user')} Profile</button><hr><div class="ml">Theme</div>${THEMES.map(([k,l,c])=>`<button class="mi ${curTheme()===k?'on':''}" data-act="theme" data-a="${k}"><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${l}</button>`).join('')}<hr><button class="mi" data-act="logout" style="color:var(--red)">${ic('ext')} Sign out</button></div>`;
   return '';
 }
 function pageTop(title,sub='',extra='',crumb=''){
   const bell=S.app==='ad'?'ad-notif':S.app==='de'?'de-notif':'oe-notif';
   return `<div class="top"><div>${crumb?`<div class="crumb">${crumb}</div>`:''}<h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div><div class="tools">${extra}
   <button class="ibtn" data-go="${bell}" title="Notifications">${ic('bell')}${S.notif?`<span class="dot">${S.notif}</span>`:''}</button>
-  <div style="position:relative"><button class="ibtn" data-act="menu" data-a="theme" title="Theme">${ic('palette')}</button>${S.menu==='theme'?menuHTML():''}</div>
   <div style="position:relative"><button class="ibtn" data-act="menu" data-a="user" title="Account">${ic('user')}</button>${S.menu==='user'?menuHTML():''}</div></div></div>`;
 }
 const aiPill=()=>`<span class="aipill">${ic('spark',13)} AI Assistant Active</span>`;
@@ -443,10 +452,10 @@ ${field('Email or User ID','emma.vance@client.com',{ph:'name@company.com'})}
 <div style="text-align:center;font-size:11px" class="mut">© Future of Controls · Secure enterprise access · Demo build</div></form></div></div>`;
 
 SCREENS.home=()=>{
-  const t=[['list','Control Rationalization','Analyze RCMs, create controls from SOPs and walkthroughs.','de-analyze'],['compass','Design Effectiveness','Module 2 · assess control design, gaps and remediation.','de-exec'],['gear','Operating Effectiveness','Module 1 · agentic and manual control testing, review and sign-off.','oe-exec'],['chart','Reporting','Generate immutable OE reports from approved jobs.','oe-report'],['users','Admin Management','Deloitte platform administration: clients, modules, limits.','ad-dash'],['layers','Screen Map','Every wireframe screen in one list — open any of them directly.','map']];
-  return `<div class="page ${S.enter?'enter':''}"><div class="launch-top between">${'<div>'+logo()+'<div style="color:#fff;font-weight:700;font-size:15px;margin-top:6px">FUTURE OF CONTROLS</div></div>'}<div class="row" style="color:#fff"><span>${esc(S.user?.name||'')}</span><button class="btn sm" data-act="menu" data-a="theme">Theme</button>${S.menu==='theme'?'<div style="position:relative">'+menuHTML()+'</div>':''}<button class="btn sm" data-act="logout">Sign out</button></div></div>
-  <div style="padding:30px 64px 0"><h1 style="margin:0;font-size:24px">Choose a workspace</h1><p class="sub" style="margin:6px 0 0">Signed in as ${esc(S.user?.email||'')}. Every module runs on illustrative demo data.</p></div>
-  <div class="tiles">${t.map(([i,n,d,r])=>`<button class="tile" data-go="${r}"><span class="ti">${ic(i,22)}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div></div>`;
+  const t=[['list','Control Rationalization','Analyze RCMs, create controls from SOPs and walkthroughs.','de-analyze'],['compass','Design Effectiveness','Module 2 · assess control design, gaps and remediation.','de-exec'],['gear','Operating Effectiveness','Module 1 · agentic and manual control testing, review and sign-off.','oe-exec'],['chart','Reporting','Generate immutable OE reports from approved jobs.','oe-report'],['users','Admin Management','Deloitte platform administration: clients, modules, limits.','ad-dash']];
+  return `<div class="page ${S.enter?'enter':''}"><div class="launch-top between">${'<div>'+logo()+'<div style="color:#fff;font-weight:700;font-size:15px;margin-top:6px">FUTURE OF CONTROLS</div></div>'}</div>
+  
+  <div class="tiles">${t.map(([i,n,d,r])=>`<button class="tile" data-go="${r}"><span class="ti">${ic(i,22)}</span><b>${n.replace(' ','<br>')}</b></button>`).join('')}</div></div>`;
 };
 
 </script>
@@ -488,18 +497,26 @@ SCREENS['oe-exec']=()=>{
 /* ---------- Industry & testing setup ---------- */
 const IND=['Banking & Financial Services','Insurance','Industrial Products / Manufacturing','Retail','Technology','Energy & Utilities','Healthcare','Automotive','Telecommunications','Other'];
 const PROGS=['US SOX','IFC','ICFR','J-SOX','UK SOX','RCSA','UAE ICFR Requirement','Other'];
-const tmplRows=()=>[...S.setup.progs].slice(0,4).map(p=>tr([p,'Manufacturing',`<b>${p} Manufacturing RCM</b>`,p==='US SOX'?'v1.2':'v1.1',`<button class="lnk" data-act="toast" data-a="${p} Manufacturing RCM template downloaded">Download</button>`]));
+const tmplRows=()=>[...S.setup.progs].slice(0,4).map(p=>tr([p,'Manufacturing',`<b>${p} Manufacturing RCM</b>`,p==='US SOX'?'v1.2':'v1.1',`<button class="btn p sm" data-act="toast" data-a="${p} Manufacturing RCM template downloaded">Download</button>`]));
 const setupSteps=['Download Template','Upload Updated File','Import & Validate'];
-SCREENS['oe-setup']=()=>pageTop('Industry & Control Program Setup','Custom Configuration')+stepper(setupSteps,0,'setupStep')+
- `<div class="grid mt" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div class="card"><h3>Available Templates</h3>${table(['Control Program','Industry','Template Name','Version','Action'],tmplRows())}
- <div class="alert in mt">Download the template, fill in your control details following the column headers, then proceed to upload.</div><div class="foot"><button class="btn p" data-go="oe-setup-upload">Next: Upload File →</button></div></div>
- <div class="card"><h3>Configuration Summary</h3><div class="kv" style="grid-template-columns:1fr"><div><span>Selected Industry</span><b>${S.setup.industry}</b></div><div><span>Active Control Programs</span><b>${[...S.setup.progs].join(', ')}</b></div><div><span>Templates</span><b>RCM · GEN</b></div></div></div></div>
- <div class="card"><h3>Alternative Data Import Options</h3><div class="grid g2"><div class="card" style="margin:0"><b>Custom Connector</b><p class="sub">Connect to your existing control repository and automatically import controls. Supports ServiceNow, SAP, Workiva, and more.</p><button class="btn o" data-go="oe-setup-connector">Configure Connector</button></div><div class="card" style="margin:0"><b>Upload Custom RCM</b><p class="sub">Upload your organization's existing Risk Control Matrix and map fields to import controls.</p><button class="btn o" data-go="oe-setup-custom">Upload Custom RCM</button></div></div></div>`;
+SCREENS['oe-setup']=()=>pageTop('Industry & Control Program Setup')+
+ `<div class="row" style="justify-content:flex-end;margin-bottom:16px"><button class="btn p" data-go="oe-setup-options">Custom Configuration</button></div>`+stepper(setupSteps,0,'setupStep','flat')+
+ `<div class="card mt"><h2 style="margin:0;font-size:20px;font-weight:600">Configuration Summary</h2></div>
+ <div class="card"><h3>Configuration Summary</h3><div class="row" style="gap:48px;align-items:flex-start"><div class="kv" style="grid-template-columns:1fr"><div><span>Selected Industry</span><b>${S.setup.industry}</b></div></div><div class="kv" style="grid-template-columns:1fr"><div><span>Active Control Programs</span><div class="row mt8" style="gap:6px"><span class="tag">RCM</span><span class="tag">GEN</span></div></div></div></div></div>
+ <div class="card"><h3>Available Templates</h3>${table(['Control Program','Industry','Template Name','Version','Action'],tmplRows())}
+ <div class="note mt"><i></i>Download the template, fill in your control details following the column headers, then proceed to upload.</div></div>
+ <div class="foot"><button class="btn p" data-go="oe-setup-upload">Next: Upload File →</button></div>`;
+
+SCREENS['oe-setup-options']=()=>pageTop('Industry & Control Program Setup')+
+ `<button class="lnk" style="text-decoration:none" data-go="oe-setup">← Back to Download Template</button>
+ <div class="card mt"><h3>Custom Connectors</h3><div class="sub" style="margin:-8px 0 16px">Alternative Data Import Options</div><div class="grid g2">
+ <div class="card" style="margin:0"><div class="ti" style="width:40px;height:40px;border-radius:8px;background:var(--gl);color:var(--g2);display:grid;place-items:center">${ic('plug',20)}</div><h3 class="mt">Custom Connector</h3><p class="sub">Connect to your existing control repository and automatically import controls. Supports ServiceNow, SAP, Workiva, and more.</p><button class="btn p" data-go="oe-setup-connector">Configure Connector</button></div>
+ <div class="card" style="margin:0"><div class="ti" style="width:40px;height:40px;border-radius:8px;background:var(--gl);color:var(--g2);display:grid;place-items:center">${ic('upload',20)}</div><h3 class="mt">Upload Custom RCM</h3><p class="sub">Upload your organization's existing Risk Control Matrix and map fields to import controls.</p><button class="btn p" data-go="oe-setup-custom">Upload Custom RCM</button></div></div></div>`;
 
 const mapRows=[['Control ID','ctrl_id','Unique control identifier'],['Control Description','control_desc_long','Full text description of control activity'],['Testing Strategy','strategy_type','Methods (e.g. Inquiry, Inspection)'],['Control Frequency','freq','Daily, Weekly, Monthly etc.'],['Risk Id','risk_id','Unique risk identifier'],['Risk Description','risk_desc','Risk narrative mitigated by control']];
 SCREENS['oe-setup-upload']=()=>{
   const u=S.setup.upload;
-  return pageTop('Industry & Control Program Setup','Upload updated template')+stepper(setupSteps,1,'setupStep')+
+  return pageTop('Industry & Control Program Setup')+stepper(setupSteps,1,'setupStep')+
   `<div class="card mt"><h3>Upload RCM (Risk Control Matrix)</h3><div class="kv" style="margin-bottom:14px"><div><span>Industry</span><b>Manufacturing</b></div><div><span>Control Program</span><b>US SOX</b></div><div><span>Template</span><b>US SOX Mfg RCM Template</b></div></div>
   ${u===0?`<div class="drop" data-act="upload">${ic('upload',26)}<b>Drag & Drop RCM template here</b>Supported formats: XLSX, CSV (Max 10MB)<div class="mt"><span class="btn o">Browse File</span></div></div>`:
    u<100?fileLine('US_SOX_Manufacturing_RCM.xlsx',`Processing… ${u}%`,`<button class="btn sm" data-act="cancelUpload">Cancel</button>`)+`<div class="mt8">${bar(u)}</div>`:
@@ -513,7 +530,7 @@ const nonTestable=[['C-018','No measurable evidence source configured'],['C-042'
 const valCrit=[['Completeness of RCM Fields (blank fields check)',250,0],['Duplicate Risk and Control Identification',248,2],['Control mitigates the stated risk',247,3],['Testing Strategy Alignment with control description',247,3]];
 SCREENS['oe-setup-validate']=()=>{
   const t=S.setup.valTab;
-  return pageTop('Industry & Control Program Setup','Validation Summary')+stepper(setupSteps,2,'setupStep')+
+  return pageTop('Industry & Control Program Setup')+stepper(setupSteps,2,'setupStep')+
   `<div class="card mt"><div class="kv"><div><span>Version</span><b>v3.0</b><div class="sub">Current upload version</div></div><div><span>Upload Date / Time</span><b>03 Sep 2026, 11:42 AM</b><div class="sub">IST</div></div><div><span>Uploaded By</span><b>Priya Sharma</b><div class="sub">priya.sharma@client.com</div></div><div><span>Authoriser</span><b>Priya Sharma</b><div class="sub">priya.sharma@client.com</div></div></div></div>
   <div class="grid g5 mt">${kpi('Total Controls','250','',' dk')}${kpi('Controls Uploaded','250 <small>(100%)</small>')}${kpi('Successfully Validated','242 <small>(96.8%)</small>')}${kpi('Validation Failed','8 <small>(3.2%)</small>','','red')}${kpi('Ready for Testing','242 <small>(96.8%)</small>')}</div>
   <div class="card mt">${utabs(['Validation criteria','RCM validation','Non-testable controls'],t,'valTab')}
@@ -540,12 +557,12 @@ SCREENS['oe-setup-connector-running']=()=>{const r=S.conn.run,done=r>=100;const 
  return pageTop('Importing Control Data',`${S.conn.platform} Control Repository`,done?bdg('Completed','ok'):bdg('● Running','in'))+
  `<div class="card"><div class="sub">${done?'Import finished':'Fetching control records…'}</div><div class="mt8">${bar(r)}</div><div class="grid g3 mt">${kpi('Records discovered',Math.round(250*Math.min(1,r/40)))}${kpi('Records imported',Math.round(242*Math.max(0,(r-30)/70)))}${kpi('Records with issues',done?8:Math.round(8*Math.max(0,(r-50)/50)),'','red')}</div>
  <div class="mt24">${stepper(st,cur)}</div>${done?`<div class="alert ok mt">✓ Import Completed — 250 controls fetched, 242 successfully validated, 8 require attention</div><div class="foot"><button class="btn p" data-go="oe-setup-validate">View Control Validation →</button></div>`:''}</div>`};
-SCREENS['oe-setup-custom']=()=>pageTop('Industry & Control Program Setup','Upload Custom RCM')+stepper(setupSteps,1)+
+SCREENS['oe-setup-custom']=()=>pageTop('Industry & Control Program Setup')+stepper(setupSteps,1)+
  `<div class="card mt"><h3>Upload Custom RCM</h3><p class="sub">Upload your organization's existing RCM and map it to the required control fields.</p>
  ${S.setup.upload>=100?fileLine('US_SOX_Manufacturing_RCM.xlsx','✓ File uploaded · 245 KB • Ready to configure field mappings',bdg('Ready','ok')):S.setup.upload>0?fileLine('US_SOX_Manufacturing_RCM.xlsx','Uploading… '+S.setup.upload+'%')+`<div class="mt8">${bar(S.setup.upload)}</div>`:`<div class="drop" data-act="upload">${ic('upload',26)}<b>Drag & Drop RCM file here</b>Supported formats: XLSX, XLS, CSV (Max 25MB)<div class="mt"><span class="btn o">Browse File</span></div></div>`}
- <div class="foot"><button class="btn" data-go="oe-setup">← Back to Setup</button><button class="btn p" ${S.setup.upload>=100?'':'disabled'} data-go="oe-setup-mapping">Continue to Field Mapping →</button></div></div>`;
+ <div class="foot"><button class="btn" data-go="oe-setup-options">← Back</button><button class="btn p" ${S.setup.upload>=100?'':'disabled'} data-go="oe-setup-mapping">Continue to Field Mapping →</button></div></div>`;
 const MAPF=[['Control ID','ctrl_id','Unique control identifier',1],['Control Description','control_desc_long','Full control description',1],['Testing Strategy','strategy_type','Testing method / strategy',1],['Control Frequency','freq','Daily, Weekly, Monthly etc.'],['Risk','risk','Control risk'],['Risk Category','risk_category','Risk classification'],['Control Type','control_type','Preventive / Detective etc.'],['Process','process','Business process'],['L1 Process','l1_process','Level 1 process taxonomy'],['L2 Process','l2_process','Level 2 process taxonomy'],['L3 Process','l3_process','Level 3 process taxonomy'],['L4 Process','l4_process','Level 4 process taxonomy']];
-SCREENS['oe-setup-mapping']=()=>pageTop('Industry & Control Program Setup','Map RCM Fields')+stepper(setupSteps,1)+
+SCREENS['oe-setup-mapping']=()=>pageTop('Industry & Control Program Setup')+stepper(setupSteps,1)+
  `<div class="card mt"><div class="between"><div><h3 style="margin:0">Map RCM Fields</h3><div class="sub">Map your RCM columns to the required Future of Controls fields.</div></div>${bdg('12 of 12 required fields mapped ✓ Mapping complete','ok')}</div>
  <div class="mt">${table(['Required Field','Uploaded RCM Column','Description','Validation'],MAPF.map(([a,b,c,r])=>tr([`<b>${a}</b>`,`<div class="sel" style="height:30px"><select><option>${b}</option><option>— not mapped —</option></select></div>`,c,r?bdg('✓ Required','ok'):bdg('○ Optional','nt')])))}</div>
  <div class="foot"><button class="btn" data-go="oe-setup-custom">← Back</button><button class="btn p" data-act="validateRCM">Save Template & Import →</button></div></div>`;
@@ -1020,130 +1037,6 @@ SCREENS['ad-clients-ready']=()=>{const done=S.wiz.intFixed;const n=done?9:8;
 
 </script>
 <script>
-/* js/map.js */
-/* ================= SCREEN MAP =================
-   Every frame of the Figma wireframe, mapped to the demo screen (and state) that shows it.
-   Opened from the module launcher tile, the account menu, or #map. */
-const W=(o)=>()=>Object.assign(S,o);
-const SCREENMAP=[
- ['Access',[
-  ['Log In Page','Sign in','login'],
-  ['Log In Page1','Module launcher','home'],
- ]],
- ['Module 1 · Operating Effectiveness',[
-  ['OE — Executive Dashboard','Executive dashboard','oe-exec'],
-  ['industry-and-testing-program','Industry & testing · download template','oe-setup'],
-  ['industry-and-testing-program','Upload updated template','oe-setup-upload',()=>{S.setup.upload=0}],
-  ['industry-and-testing-program','Upload · field configuration','oe-setup-upload',()=>{S.setup.upload=100}],
-  ['industry-and-testing-program','Validation summary','oe-setup-validate',()=>{S.setup.valTab=0}],
-  ['industry-and-testing-program','RCM validation · testable / non-testable','oe-setup-validate',()=>{S.setup.valTab=1}],
-  ['industry-and-testing-program','Non-testable control reasons','oe-setup-validate',()=>{S.setup.valTab=2}],
-  ['ValidationDetails','RCM validation details (modal)','oe-setup-validate',()=>{S.setup.valTab=1;S.pendingModal='val'}],
-  ['industry-and-testing-program','Custom connectors / alternative import','oe-setup'],
-  ['connector-select-platform','Connect control data source','oe-setup-connector'],
-  ['connector-api-config','Configure connector','oe-setup-connector-config',()=>{S.conn.tested=true}],
-  ['connector-created','Connector created','oe-setup-connector-created'],
-  ['connector-running','Importing control data','oe-setup-connector-running',()=>{S.conn.run=1}],
-  ['custom-rcm-upload','Upload custom RCM','oe-setup-custom',()=>{S.setup.upload=100}],
-  ['rcm-field-mapping','Map RCM fields','oe-setup-mapping'],
-  ['control-master','Control master repository','oe-controls',()=>{S.mode='All';S.selecting=false}],
-  ['control-master','Control master · Agentic filter','oe-controls',()=>{S.mode='Agentic'}],
-  ['control-master','Control master · Manual filter','oe-controls',()=>{S.mode='Manual'}],
-  ['control-master','Select controls','oe-controls',()=>{S.mode='All';S.selecting=true}],
-  ['control-master','Custom control view (alter columns 1–3)','oe-controls',()=>{S.mode='All';S.altPage=0;S.pendingModal='alt'}],
-  ['control-master-edit','Control details / edit','oe-controls-edit'],
-  ['industry-and-testing-program','Control versions','oe-controls-versions'],
-  ['testing-activity-list','My testing activities','oe-testing'],
-  ['testing-job-creation','Create new testing job','oe-testing-create'],
-  ['testing-control-list','SOX FY 25-26 control list','oe-testing-controls'],
-  ['control-testing-workspace','Agentic · control info','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-001',mode:'agentic',tab:0}}],
-  ['control-testing-workspace','Agentic · population readiness','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-001',mode:'agentic',tab:1}}],
-  ['sample-evidence-analysis','Agentic · sample & evidence','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-001',mode:'agentic',tab:2}}],
-  ['evidence-readiness','Agentic · evidence readiness','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-001',mode:'agentic',tab:3}}],
-  ['ai-review','Agentic · AI review (live agents)','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-001',mode:'agentic',tab:4};S.agent.p=0}],
-  ['conclusion-workpaper','Agentic · conclusion & workpaper','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-001',mode:'agentic',tab:5}}],
-  ['control-testing-workspace','Manual · control info','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-002',mode:'manual',tab:0}}],
-  ['control-testing-workspace','Manual · population readiness','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-002',mode:'manual',tab:1}}],
-  ['sample-evidence-analysis','Manual · sample & evidence','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-002',mode:'manual',tab:2}}],
-  ['evidence-readiness','Manual · test results','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-002',mode:'manual',tab:3}}],
-  ['conclusion-workpaper','Manual · conclusion & workpaper files','oe-testing-ws',()=>{S.ws={id:'CTL-P2P-002',mode:'manual',tab:4}}],
-  ['review','Review console · reviewer','oe-review',()=>{S.rv.role='Reviewer'}],
-  ['review','Review console · business owner','oe-review',()=>{S.rv.role='Business Owner'}],
-  ['review','Review detail · reviewer decision','oe-review-detail',()=>{S.rv.role='Reviewer';S.rv.sel=0;S.rv.tab=0}],
-  ['review','Review detail · business owner sign-off','oe-review-detail',()=>{S.rv.role='Business Owner';S.rv.sel=0;S.rv.tab=0}],
-  ['OE — Remediation Tracker','Remediation tracker','oe-rem'],
-  ['OE — Observation Response','Observation response','oe-rem-response'],
-  ['OE — Action Plan & Timeline','Action plan & timeline','oe-rem-plan'],
-  ['OE — Report · Select Approved Control Job','Report · select approved job','oe-report',()=>{S.rep.step=0}],
-  ['OE — Report · Review Observations & Generate','Report · review & generate','oe-report',()=>{S.rep.step=1}],
-  ['OE — Report · Generated Preview & Download','Report · preview & download','oe-report',()=>{S.rep.step=2}],
-  ['audit-trail','Audit trail','oe-audit'],
-  ['Notify','Notifications','oe-notif'],
- ]],
- ['Module 2 · Design Effectiveness',[
-  ['DE — Executive Dashboard','Executive dashboard','de-exec'],
-  ['M2-02 — Analyze & Control Master','Analyze · choose start','de-analyze'],
-  ['M2-19 — Upload RCM','Upload RCM','de-analyze-upload',()=>{S.de.step=0;S.setup.upload=0}],
-  ['M2-20 — RCM Field & Value Mapping','Field & value mapping','de-analyze-upload',()=>{S.de.step=1;S.setup.upload=100}],
-  ['M2-03 — RCM Upload & Validation','Validate RCM (agent pipeline)','de-analyze-upload',()=>{S.de.step=2;S.de.valRun=1}],
-  ['M2-21 — Generated RCM Validation','Generated RCM validation results','de-analyze-upload',()=>{S.de.step=2;S.de.valRun=100}],
-  ['M2-03 — Import controls','Import controls & select','de-analyze-upload',()=>{S.de.step=3}],
-  ['M2-05 — Create RCM','Create RCM from SOP & walkthrough','de-analyze-create',()=>{S.de.gen=false}],
-  ['M2-05 — Create RCM','Create RCM · generated draft controls','de-analyze-create',()=>{S.de.gen=true}],
-  ['control-master','Control master','de-controls'],
-  ['M2-04 — Control Detail / Edit','Control detail / edit','de-controls-edit'],
-  ['M2-22 — RCM Version History','RCM version history','de-controls-versions'],
-  ['M2-06 — Batch Evidence Upload','Batch evidence upload (blocked file)','de-batch',()=>{S.de.fixed=false}],
-  ['M2-06 — Batch Evidence Upload','Batch evidence upload (ready)','de-batch',()=>{S.de.fixed=true}],
-  ['M2-07 — Assessment Configuration','Assessment configuration','de-batch-config'],
-  ['M2-08 — Assessment Run Status','Run status · agentic','de-batch-run',()=>{S.de.runMode='agentic';S.de.run=1}],
-  ['M2-08 — Assessment Run Status','Run status · manual testing','de-batch-run',()=>{S.de.runMode='manual';S.de.run=100}],
-  ['M2-09 — Design Assessment Workpaper','Design assessment workpaper','de-batch-wp'],
-  ['M2-10 — Improvement Opportunities & Gaps','Gaps & improvement opportunities','de-batch-gaps'],
-  ['M2-11 — Review','Review console','de-review'],
-  ['M2-23 — Review Detail','Review detail','de-review-detail',()=>{S.de.rvSel=0;S.de.rvTab=0}],
-  ['M2-12 — Assessment Report & Export','Assessment report & export','de-report'],
-  ['M2-13 — Remediation Tracker','Remediation tracker','de-rem'],
-  ['M2-14 — Observation Response','Observation response','de-rem-response'],
-  ['M2-15 — Action Plan & Timeline','Action plan & timeline','de-rem-plan'],
-  ['M2-16 — Remediation Review & Approval','Remediation review & approval','de-rem-approval'],
-  ['M2-17 — Notifications & Escalations','Notifications & escalations','de-notif'],
-  ['M2-18 — Audit Trail','Audit trail','de-audit'],
- ]],
- ['Deloitte Administration',[
-  ['deloitte-dashboard','Internal admin dashboard','ad-dash'],
-  ['client-management','Client portfolio registry','ad-clients'],
-  ...['Client details','Industry & testing programs','Module entitlements','Limits & quotas','RCM templates','Client configuration','Integrations','Initial client admin','Review & activate'].map((l,i)=>['client-management',`Onboarding wizard · step ${i+1} · ${l}`,'ad-clients-new',()=>{S.wiz={step:i+1,intFixed:false}}]),
-  ['client-management','Client onboarding readiness','ad-clients-ready',()=>{S.wiz.intFixed=false}],
-  ['client-management','Activate client (modal)','ad-clients-ready',()=>{S.wiz.intFixed=true;S.pendingModal='activate'}],
-  ['hdfc-client-profile','Client profile','ad-clients-profile'],
-  ['client-configuration','Client customization','ad-clients-config'],
-  ['module-entitlement-management','Module & entitlement catalog','ad-modules'],
-  ['module-entitlement-management','Entitlement config (panel)','ad-modules',()=>{S.pendingDrawer='ent:2'}],
-  ['user-role-management','User & role administration','ad-users'],
-  ['user-role-management','Create user (panel)','ad-users',()=>{S.pendingDrawer='user'}],
-  ['industry-master','Industry master catalogue','ad-industry'],
-  ['testing-program-master','Testing program master','ad-programs'],
-  ['rcm-template-master','RCM template master','ad-rcm'],
-  ['limits-quotas','Limits & quotas','ad-limits'],
-  ['integration-management','Approved enterprise integrations','ad-integrations'],
-  ['integration-management2','Connect control data source','ad-integrations-new'],
-  ['connector-api-config','Configure connector (admin)','ad-integrations-config'],
-  ['audit-activity-log','System audit trail master','ad-audit'],
-  ['notifications','Enterprise notifications center','ad-notif'],
- ]],
-];
-const MAPFLAT=[];SCREENMAP.forEach(([g,items])=>items.forEach(it=>MAPFLAT.push(it)));
-SCREENS.map=()=>{
-  const q=(S.mapQ||'').toLowerCase();
-  return `<div class="page ${S.enter?'enter':''}"><div class="launch-top between"><div>${logo()}<div style="color:#fff;font-weight:700;font-size:15px;margin-top:6px">FUTURE OF CONTROLS</div></div><div class="row"><button class="btn sm" data-go="home">← All modules</button></div></div>
-  <div style="padding:28px 64px 64px;max-width:1300px"><div class="between"><div><h1 style="margin:0;font-size:24px">Screen map</h1><p class="sub" style="margin:6px 0 0">Every screen of the Figma wireframe, ${MAPFLAT.length} in total. Each opens the live screen in the right state; the left column is the Figma frame name.</p></div><input class="inp" style="width:300px" placeholder="Search screens or Figma frames…" data-input="mapQ" value="${esc(S.mapQ||'')}"></div>
-  ${SCREENMAP.map(([g,items])=>{const its=items.map((it,i)=>[it,MAPFLAT.indexOf(it)]).filter(([it])=>!q||(it[0]+' '+it[1]).toLowerCase().includes(q));if(!its.length)return'';
-   return `<div class="gh">${g} <span class="mut" style="font-size:12px;font-weight:500">· ${its.length} screens</span></div><div class="tbl-wrap"><table class="t"><thead><tr><th>Figma frame</th><th>Screen</th><th>Link</th><th></th></tr></thead><tbody>${its.map(([it,k])=>`<tr class="click" data-act="jump" data-a="${k}"><td class="sub">${esc(it[0])}</td><td><b>${esc(it[1])}</b></td><td class="mut">#${it[2]}</td><td style="text-align:right"><span class="btn o sm">Open →</span></td></tr>`).join('')}</tbody></table></div>`}).join('')}</div></div>`;
-};
-
-</script>
-<script>
 /* js/app.js */
 
 /* ================= RENDER & EVENTS ================= */
@@ -1162,7 +1055,7 @@ function drawerHTML(){const d=S.drawer;if(!d) return '';if(d==='user') return us
 function render(){
   const r=S.route;let body;
   try{
-  if(r==='login'||r==='home'||r==='map'){body=(SCREENS[r]||SCREENS.login)();}
+  if(r==='login'||r==='home'){body=(SCREENS[r]||SCREENS.login)();}
   else{S.app=r.startsWith('de-')?'de':r.startsWith('ad-')?'ad':'oe';const f=SCREENS[r]||(()=>pageTop('Not found')+`<div class="empty">This screen is not part of the demo. <button class="lnk" data-go="home">Go home</button></div>`);body=layout(S.app,f());}
   }catch(err){console.error(err);body=`<div class="empty">Something went wrong on this screen. <button class="lnk" data-go="home">Back to modules</button></div>`}
   const fa=document.activeElement,key=fa&&fa.dataset&&fa.dataset.input,pos=key?fa.selectionStart:0;
@@ -1191,7 +1084,6 @@ const A={
  forgot(){S.modal='forgot';render()}, sso(){login('SSO')}, profile(){S.menu=null;S.modal='profile';render()},
  copilot(){S.copilot=!S.copilot;render()}, close(){S.modal=null;S.drawer=null;render()}, closeov(){A.close()},
  toast(a){toast(a)},
- jump(k){const it=MAPFLAT[+k];if(!it)return;if(it[2]==='login'){A.logout();return}S.pendingModal=null;S.pendingDrawer=null;it[3]&&it[3]();S.q='';const m=S.pendingModal,d=S.pendingDrawer;S.pendingModal=S.pendingDrawer=null;go(it[2]);if(m||d){S.modal=m||null;S.drawer=d||null;render()}},
  login(){const em=root.querySelector('.lform input');login('',em&&em.value)},
  info(a){S.modal='info:'+a;render()},
  chatSend(){const i=root.querySelector('.cpanel input');const q=i&&i.value.trim();if(!q){i&&i.focus();return}A.ask(q);setTimeout(()=>root.querySelector('.cpanel input')?.focus(),0)},

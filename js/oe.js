@@ -34,18 +34,26 @@ SCREENS['oe-exec']=()=>{
 /* ---------- Industry & testing setup ---------- */
 const IND=['Banking & Financial Services','Insurance','Industrial Products / Manufacturing','Retail','Technology','Energy & Utilities','Healthcare','Automotive','Telecommunications','Other'];
 const PROGS=['US SOX','IFC','ICFR','J-SOX','UK SOX','RCSA','UAE ICFR Requirement','Other'];
-const tmplRows=()=>[...S.setup.progs].slice(0,4).map(p=>tr([p,'Manufacturing',`<b>${p} Manufacturing RCM</b>`,p==='US SOX'?'v1.2':'v1.1',`<button class="lnk" data-act="toast" data-a="${p} Manufacturing RCM template downloaded">Download</button>`]));
+const tmplRows=()=>[...S.setup.progs].slice(0,4).map(p=>tr([p,'Manufacturing',`<b>${p} Manufacturing RCM</b>`,p==='US SOX'?'v1.2':'v1.1',`<button class="btn p sm" data-act="toast" data-a="${p} Manufacturing RCM template downloaded">Download</button>`]));
 const setupSteps=['Download Template','Upload Updated File','Import & Validate'];
-SCREENS['oe-setup']=()=>pageTop('Industry & Control Program Setup','Custom Configuration')+stepper(setupSteps,0,'setupStep')+
- `<div class="grid mt" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div class="card"><h3>Available Templates</h3>${table(['Control Program','Industry','Template Name','Version','Action'],tmplRows())}
- <div class="alert in mt">Download the template, fill in your control details following the column headers, then proceed to upload.</div><div class="foot"><button class="btn p" data-go="oe-setup-upload">Next: Upload File →</button></div></div>
- <div class="card"><h3>Configuration Summary</h3><div class="kv" style="grid-template-columns:1fr"><div><span>Selected Industry</span><b>${S.setup.industry}</b></div><div><span>Active Control Programs</span><b>${[...S.setup.progs].join(', ')}</b></div><div><span>Templates</span><b>RCM · GEN</b></div></div></div></div>
- <div class="card"><h3>Alternative Data Import Options</h3><div class="grid g2"><div class="card" style="margin:0"><b>Custom Connector</b><p class="sub">Connect to your existing control repository and automatically import controls. Supports ServiceNow, SAP, Workiva, and more.</p><button class="btn o" data-go="oe-setup-connector">Configure Connector</button></div><div class="card" style="margin:0"><b>Upload Custom RCM</b><p class="sub">Upload your organization's existing Risk Control Matrix and map fields to import controls.</p><button class="btn o" data-go="oe-setup-custom">Upload Custom RCM</button></div></div></div>`;
+SCREENS['oe-setup']=()=>pageTop('Industry & Control Program Setup')+
+ `<div class="row" style="justify-content:flex-end;margin-bottom:16px"><button class="btn p" data-go="oe-setup-options">Custom Configuration</button></div>`+stepper(setupSteps,0,'setupStep','flat')+
+ `<div class="card mt"><h2 style="margin:0;font-size:20px;font-weight:600">Configuration Summary</h2></div>
+ <div class="card"><h3>Configuration Summary</h3><div class="row" style="gap:48px;align-items:flex-start"><div class="kv" style="grid-template-columns:1fr"><div><span>Selected Industry</span><b>${S.setup.industry}</b></div></div><div class="kv" style="grid-template-columns:1fr"><div><span>Active Control Programs</span><div class="row mt8" style="gap:6px"><span class="tag">RCM</span><span class="tag">GEN</span></div></div></div></div></div>
+ <div class="card"><h3>Available Templates</h3>${table(['Control Program','Industry','Template Name','Version','Action'],tmplRows())}
+ <div class="note mt"><i></i>Download the template, fill in your control details following the column headers, then proceed to upload.</div></div>
+ <div class="foot"><button class="btn p" data-go="oe-setup-upload">Next: Upload File →</button></div>`;
+
+SCREENS['oe-setup-options']=()=>pageTop('Industry & Control Program Setup')+
+ `<button class="lnk" style="text-decoration:none" data-go="oe-setup">← Back to Download Template</button>
+ <div class="card mt"><h3>Custom Connectors</h3><div class="sub" style="margin:-8px 0 16px">Alternative Data Import Options</div><div class="grid g2">
+ <div class="card" style="margin:0"><div class="ti" style="width:40px;height:40px;border-radius:8px;background:var(--gl);color:var(--g2);display:grid;place-items:center">${ic('plug',20)}</div><h3 class="mt">Custom Connector</h3><p class="sub">Connect to your existing control repository and automatically import controls. Supports ServiceNow, SAP, Workiva, and more.</p><button class="btn p" data-go="oe-setup-connector">Configure Connector</button></div>
+ <div class="card" style="margin:0"><div class="ti" style="width:40px;height:40px;border-radius:8px;background:var(--gl);color:var(--g2);display:grid;place-items:center">${ic('upload',20)}</div><h3 class="mt">Upload Custom RCM</h3><p class="sub">Upload your organization's existing Risk Control Matrix and map fields to import controls.</p><button class="btn p" data-go="oe-setup-custom">Upload Custom RCM</button></div></div></div>`;
 
 const mapRows=[['Control ID','ctrl_id','Unique control identifier'],['Control Description','control_desc_long','Full text description of control activity'],['Testing Strategy','strategy_type','Methods (e.g. Inquiry, Inspection)'],['Control Frequency','freq','Daily, Weekly, Monthly etc.'],['Risk Id','risk_id','Unique risk identifier'],['Risk Description','risk_desc','Risk narrative mitigated by control']];
 SCREENS['oe-setup-upload']=()=>{
   const u=S.setup.upload;
-  return pageTop('Industry & Control Program Setup','Upload updated template')+stepper(setupSteps,1,'setupStep')+
+  return pageTop('Industry & Control Program Setup')+stepper(setupSteps,1,'setupStep')+
   `<div class="card mt"><h3>Upload RCM (Risk Control Matrix)</h3><div class="kv" style="margin-bottom:14px"><div><span>Industry</span><b>Manufacturing</b></div><div><span>Control Program</span><b>US SOX</b></div><div><span>Template</span><b>US SOX Mfg RCM Template</b></div></div>
   ${u===0?`<div class="drop" data-act="upload">${ic('upload',26)}<b>Drag & Drop RCM template here</b>Supported formats: XLSX, CSV (Max 10MB)<div class="mt"><span class="btn o">Browse File</span></div></div>`:
    u<100?fileLine('US_SOX_Manufacturing_RCM.xlsx',`Processing… ${u}%`,`<button class="btn sm" data-act="cancelUpload">Cancel</button>`)+`<div class="mt8">${bar(u)}</div>`:
@@ -59,7 +67,7 @@ const nonTestable=[['C-018','No measurable evidence source configured'],['C-042'
 const valCrit=[['Completeness of RCM Fields (blank fields check)',250,0],['Duplicate Risk and Control Identification',248,2],['Control mitigates the stated risk',247,3],['Testing Strategy Alignment with control description',247,3]];
 SCREENS['oe-setup-validate']=()=>{
   const t=S.setup.valTab;
-  return pageTop('Industry & Control Program Setup','Validation Summary')+stepper(setupSteps,2,'setupStep')+
+  return pageTop('Industry & Control Program Setup')+stepper(setupSteps,2,'setupStep')+
   `<div class="card mt"><div class="kv"><div><span>Version</span><b>v3.0</b><div class="sub">Current upload version</div></div><div><span>Upload Date / Time</span><b>03 Sep 2026, 11:42 AM</b><div class="sub">IST</div></div><div><span>Uploaded By</span><b>Priya Sharma</b><div class="sub">priya.sharma@client.com</div></div><div><span>Authoriser</span><b>Priya Sharma</b><div class="sub">priya.sharma@client.com</div></div></div></div>
   <div class="grid g5 mt">${kpi('Total Controls','250','',' dk')}${kpi('Controls Uploaded','250 <small>(100%)</small>')}${kpi('Successfully Validated','242 <small>(96.8%)</small>')}${kpi('Validation Failed','8 <small>(3.2%)</small>','','red')}${kpi('Ready for Testing','242 <small>(96.8%)</small>')}</div>
   <div class="card mt">${utabs(['Validation criteria','RCM validation','Non-testable controls'],t,'valTab')}
@@ -86,12 +94,12 @@ SCREENS['oe-setup-connector-running']=()=>{const r=S.conn.run,done=r>=100;const 
  return pageTop('Importing Control Data',`${S.conn.platform} Control Repository`,done?bdg('Completed','ok'):bdg('● Running','in'))+
  `<div class="card"><div class="sub">${done?'Import finished':'Fetching control records…'}</div><div class="mt8">${bar(r)}</div><div class="grid g3 mt">${kpi('Records discovered',Math.round(250*Math.min(1,r/40)))}${kpi('Records imported',Math.round(242*Math.max(0,(r-30)/70)))}${kpi('Records with issues',done?8:Math.round(8*Math.max(0,(r-50)/50)),'','red')}</div>
  <div class="mt24">${stepper(st,cur)}</div>${done?`<div class="alert ok mt">✓ Import Completed — 250 controls fetched, 242 successfully validated, 8 require attention</div><div class="foot"><button class="btn p" data-go="oe-setup-validate">View Control Validation →</button></div>`:''}</div>`};
-SCREENS['oe-setup-custom']=()=>pageTop('Industry & Control Program Setup','Upload Custom RCM')+stepper(setupSteps,1)+
+SCREENS['oe-setup-custom']=()=>pageTop('Industry & Control Program Setup')+stepper(setupSteps,1)+
  `<div class="card mt"><h3>Upload Custom RCM</h3><p class="sub">Upload your organization's existing RCM and map it to the required control fields.</p>
  ${S.setup.upload>=100?fileLine('US_SOX_Manufacturing_RCM.xlsx','✓ File uploaded · 245 KB • Ready to configure field mappings',bdg('Ready','ok')):S.setup.upload>0?fileLine('US_SOX_Manufacturing_RCM.xlsx','Uploading… '+S.setup.upload+'%')+`<div class="mt8">${bar(S.setup.upload)}</div>`:`<div class="drop" data-act="upload">${ic('upload',26)}<b>Drag & Drop RCM file here</b>Supported formats: XLSX, XLS, CSV (Max 25MB)<div class="mt"><span class="btn o">Browse File</span></div></div>`}
- <div class="foot"><button class="btn" data-go="oe-setup">← Back to Setup</button><button class="btn p" ${S.setup.upload>=100?'':'disabled'} data-go="oe-setup-mapping">Continue to Field Mapping →</button></div></div>`;
+ <div class="foot"><button class="btn" data-go="oe-setup-options">← Back</button><button class="btn p" ${S.setup.upload>=100?'':'disabled'} data-go="oe-setup-mapping">Continue to Field Mapping →</button></div></div>`;
 const MAPF=[['Control ID','ctrl_id','Unique control identifier',1],['Control Description','control_desc_long','Full control description',1],['Testing Strategy','strategy_type','Testing method / strategy',1],['Control Frequency','freq','Daily, Weekly, Monthly etc.'],['Risk','risk','Control risk'],['Risk Category','risk_category','Risk classification'],['Control Type','control_type','Preventive / Detective etc.'],['Process','process','Business process'],['L1 Process','l1_process','Level 1 process taxonomy'],['L2 Process','l2_process','Level 2 process taxonomy'],['L3 Process','l3_process','Level 3 process taxonomy'],['L4 Process','l4_process','Level 4 process taxonomy']];
-SCREENS['oe-setup-mapping']=()=>pageTop('Industry & Control Program Setup','Map RCM Fields')+stepper(setupSteps,1)+
+SCREENS['oe-setup-mapping']=()=>pageTop('Industry & Control Program Setup')+stepper(setupSteps,1)+
  `<div class="card mt"><div class="between"><div><h3 style="margin:0">Map RCM Fields</h3><div class="sub">Map your RCM columns to the required Future of Controls fields.</div></div>${bdg('12 of 12 required fields mapped ✓ Mapping complete','ok')}</div>
  <div class="mt">${table(['Required Field','Uploaded RCM Column','Description','Validation'],MAPF.map(([a,b,c,r])=>tr([`<b>${a}</b>`,`<div class="sel" style="height:30px"><select><option>${b}</option><option>— not mapped —</option></select></div>`,c,r?bdg('✓ Required','ok'):bdg('○ Optional','nt')])))}</div>
  <div class="foot"><button class="btn" data-go="oe-setup-custom">← Back</button><button class="btn p" data-act="validateRCM">Save Template & Import →</button></div></div>`;
