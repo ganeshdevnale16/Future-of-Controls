@@ -30,6 +30,9 @@ jobs:
           mkdir -p _site
           cp -r index.html css js fonts dist _site/
           touch _site/.nojekyll
+          # cache-bust CSS/JS so each deploy is picked up immediately
+          sed -i -E "s#(href|src)=\"(css|js)/([^\"]+)\"#\1=\"\2/\3?v=${GITHUB_SHA::7}\"#g" _site/index.html
+          grep -o 'v=[0-9a-f]*' _site/index.html | head -1
 
       - name: Publish to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
