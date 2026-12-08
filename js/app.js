@@ -15,7 +15,7 @@ function drawerHTML(){const d=S.drawer;if(!d) return '';if(d==='user') return us
 function render(){
   const r=S.route;let body;
   try{
-  if(r==='login'||r==='home'||r==='mod-cr'||r==='mod-rep'){body=(SCREENS[r]||SCREENS.login)();}
+  if(r==='login'||r==='home'){body=(SCREENS[r]||SCREENS.login)();}
   else{S.app=r.startsWith('de-')?'de':r.startsWith('ad-')?'ad':'oe';const f=SCREENS[r]||(()=>pageTop('Not found')+`<div class="empty">This screen is not part of the demo. <button class="lnk" data-go="home">Go home</button></div>`);body=layout(S.app,f());}
   }catch(err){console.error(err);body=`<div class="empty">Something went wrong on this screen. <button class="lnk" data-go="home">Back to modules</button></div>`}
   const fa=document.activeElement,key=fa&&fa.dataset&&fa.dataset.input,pos=key?fa.selectionStart:0;

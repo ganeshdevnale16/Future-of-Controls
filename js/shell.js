@@ -56,15 +56,8 @@ ${field('Email or User ID','emma.vance@client.com',{ph:'name@company.com'})}
 <div style="text-align:center;font-size:11px" class="mut">© Future of Controls · Secure enterprise access · Demo build</div></form></div></div>`;
 
 SCREENS.home=()=>{
-  const t=[['list','Control Rationalization','','mod-cr'],['compass','Design Effectiveness','Module 2 · assess control design, gaps and remediation.','de-exec'],['gear','Operating Effectiveness','Module 1 · agentic and manual control testing, review and sign-off.','oe-exec'],['chart','Reporting','','mod-rep'],['users','Admin Management','Deloitte platform administration: clients, modules, limits.','ad-dash']];
+  const t=[['compass','Design Effectiveness','Module 2 · assess control design, gaps and remediation.','de-exec'],['gear','Operating Effectiveness','Module 1 · agentic and manual control testing, review and sign-off.','oe-exec'],['users','Admin Management','Deloitte platform administration: clients, modules, limits.','ad-dash']];
   return `<div class="page ${S.enter?'enter':''}"><div class="launch-top between">${'<div>'+logo()+'<div style="color:#fff;font-weight:700;font-size:15px;margin-top:6px">FUTURE OF CONTROLS</div></div>'}</div>
   
   <div class="tiles">${t.map(([i,n,d,r])=>`<button class="tile" data-go="${r}"><span class="ti">${ic(i,22)}</span><b>${n.replace(' ','<br>')}</b></button>`).join('')}</div></div>`;
 };
-
-/* modules with no screens yet: intentionally empty */
-const emptyModule=(title,icon)=>`<div class="page ${S.enter?'enter':''}"><div class="launch-top between"><div>${logo()}<div style="color:#fff;font-weight:700;font-size:15px;margin-top:6px">FUTURE OF CONTROLS</div></div></div>
- <div style="padding:28px 64px"><button class="lnk" style="text-decoration:none" data-go="home">← All modules</button><h1 style="margin:14px 0 0;font-size:24px">${title}</h1>
- <div class="card mt24" style="min-height:360px;display:grid;place-items:center;text-align:center;border-style:dashed"><div><span class="ficon" style="width:52px;height:52px;border-radius:10px;margin:0 auto">${ic(icon,24)}</span><p class="sub mt">No screens in this module yet.</p></div></div></div></div>`;
-SCREENS['mod-cr']=()=>emptyModule('Control Rationalization','list');
-SCREENS['mod-rep']=()=>emptyModule('Reporting','chart');
