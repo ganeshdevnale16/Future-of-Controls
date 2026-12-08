@@ -74,7 +74,7 @@ function donut(parts,center,sub,size=170){
   return `<svg class="donut" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><g transform="rotate(-90 ${size/2} ${size/2})">${parts.map(([v,c])=>{const L=v/tot*C;const s=`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${c}" stroke-width="22" stroke-dasharray="${L} ${C-L}" stroke-dashoffset="${-off}"/>`;off+=L;return s}).join('')}</g><text class="s" x="50%" y="46%" text-anchor="middle" font-size="11">${sub}</text><text class="c" x="50%" y="58%" text-anchor="middle" font-size="18" font-weight="700">${center}</text></svg>`;
 }
 function stepper(steps,cur,act,cls=''){
-  return `<div class="stepper ${cls}">${steps.map((s,i)=>`${i?`<div class="sline ${i<=cur?'done':''}"></div>`:''}<button ${act?'':'disabled style="cursor:default;color:inherit"'} class="stp ${i<cur?'done':i===cur?'cur':''}" ${act?`data-act="${act}" data-a="${i}"`:''}><span class="c">${i<cur?'✓':i+1}</span>${s}</button>`).join('')}</div>`;
+  return `<div class="stepper ${cls}" style="--n:${steps.length}">${steps.map((s,i)=>`${i?`<div class="sline ${i<=cur?'done':''}"></div>`:''}<button ${act?'':'disabled style="cursor:default;color:inherit"'} class="stp ${i<cur?'done':i===cur?'cur':''}" ${act?`data-act="${act}" data-a="${i}"`:''}><span class="c">${i<cur?'✓':i+1}</span>${s}</button>`).join('')}</div>`;
 }
 const tabs=(t,cur,act)=>`<div class="tabs">${t.map((x,i)=>`<button class="${i===cur?'on':''}" data-act="${act}" data-a="${i}">${x}</button>`).join('')}</div>`;
 const utabs=(t,cur,act)=>`<div class="utabs">${t.map((x,i)=>`<button class="${(typeof cur==='number'?i===cur:x===cur)?'on':''}" data-act="${act}" data-a="${typeof cur==='number'?i:esc(x)}">${x}</button>`).join('')}</div>`;
